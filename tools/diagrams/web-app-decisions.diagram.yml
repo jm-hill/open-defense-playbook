@@ -1,0 +1,41 @@
+slug: web-app-decisions
+title: Web Application Compromise play decisions
+subtitle: "What the flaw let the attacker reach decides the scope · numbers are play steps"
+desc: >-
+  Decision flow for the Web Application Compromise play. Copy the web, application, WAF, and database logs and
+  snapshot the server with memory and disk before changing it (Identification 1 and 2), then find the first
+  attack request and the flaw class (Identification 3 and 4). Disable the vulnerable function, page, or
+  endpoint; if you cannot, add a WAF rule for the attack pattern (Containment 1 and 2). If the attacker ran code
+  on the server, start the intrusion play for its operating system and copy, then remove, each web shell
+  (Containment 3 to 5). Record what the attacker read or changed in the database and whether the server reached
+  the cloud metadata service or internal hosts (Identification 8 to 11). Give new values to the secrets the
+  application could read (Containment 6 to 8); if the attacker could read the session store or signing key, end
+  all user sessions (Containment 9). Then correct the flaw in source, add a test for the attack request, search
+  for the same flaw elsewhere, and deploy from the repository to a new server or image (Remediation 1 to 4).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: Attack requests or signs of a compromised web app, kind: terminal}
+  - {id: ev, name: Copy logs and snapshot the server, sub: ["(Identification 1, 2) memory and disk,", "before any change"], kind: focal}
+  - {id: flaw, name: Find the first request and the flaw class, sub: ["(3, 4) injection, access control,", "upload, code execution, SSRF"]}
+  - {id: disablefn, name: ["Can you disable", "the function?"], kind: decision}
+  - {id: dis, name: Disable it, sub: (Containment 1)}
+  - {id: waf, name: WAF rule for the attack pattern, sub: (Containment 2)}
+  - {id: code, name: ["Attacker ran code", "on the server?"], kind: decision}
+  - {id: host, name: Intrusion play for the host, sub: ["(3 to 5) copy, then remove,", "each web shell"], kind: finding}
+  - {id: reach, name: "What did it reach?", sub: ["(Identification 8 to 11) database records,", "metadata service, internal hosts"]}
+  - {id: sec, name: New values for the application's secrets, sub: ["(Containment 6 to 8); end all sessions if the", "session store or signing key was readable (9)"]}
+  - {id: rem, name: Fix in source and deploy fresh, sub: ["(Remediation 1 to 4) test for the attack request;", "search for the same flaw elsewhere"], kind: allowed}
+edges:
+  - {from: start, to: ev}
+  - {from: ev, to: flaw}
+  - {from: flaw, to: disablefn}
+  - {from: disablefn, from_port: W, to: dis, label: "yes"}
+  - {from: disablefn, from_port: E, to: waf, label: "no"}
+  - {from: dis, to: code}
+  - {from: waf, to: code}
+  - {from: code, from_port: E, to: host, label: "yes"}
+  - {from: code, from_port: S, to: reach, label: "no"}
+  - {from: host, to: reach}
+  - {from: reach, to: sec}
+  - {from: sec, to: rem}

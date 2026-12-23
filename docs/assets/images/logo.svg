@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="20 22 84 84" role="img" aria-label="Open Defense Playbook">
+  <circle cx="38" cy="38" r="9" fill="none" stroke="#EEF2F5" stroke-width="5"/>
+  <path d="M30 78 L44 92 M44 78 L30 92" fill="none" stroke="#EEF2F5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M50 74 C60 64 66 60 74 54" fill="none" stroke="#EEF2F5" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 10"/>
+  <path d="M72 42 L86 60" fill="none" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="92" cy="40" r="9" fill="none" stroke="#F2A93B" stroke-width="5"/>
+</svg>

@@ -1,0 +1,36 @@
+slug: takedown-flow
+title: Takedown flow
+subtitle: "Customer Phishing, Trademark Infringement, and Information Leakage plays · fastest route first"
+desc: >-
+  Takedown flow shared by three plays. First decide what the asset does. If it collects credentials, money,
+  or payment data, report it as active phishing, with the evidence, to the hosting provider's and the
+  registrar's abuse contacts, and to Google Safe Browsing, Microsoft SmartScreen, and the APWG; forward text
+  message phishing to 7726. Phishing reports are faster than trademark claims. If it only uses the brand,
+  report impersonation accounts through each platform's trademark or impersonation form and send takedown
+  requests to the registrar and host, each with the evidence and the trademark registration number. If the
+  registrar or host does not act, Legal chooses a UDRP complaint (domain transfer), the URS (suspension, new
+  gTLDs), or a court action. If the asset posts the organization's data on a third-party site, Legal approves
+  a takedown request to the site operator and the host; on a criminal leak site, do not contact the
+  operators, and report it to the FBI.
+direction: DOWN
+nodes:
+  - {id: found, name: Fake or leaked asset found, sub: "save URL, screenshots, dates first", kind: terminal}
+  - {id: what, name: ["What does", "the asset do?"], kind: decision}
+  - {id: phish, name: Report as active phishing, sub: ["hosting and registrar abuse contacts,", "with evidence (Customer Phishing 1, 2)"], kind: focal}
+  - {id: block, name: Browser blocklists, sub: ["Google Safe Browsing, Microsoft", "SmartScreen, APWG; SMS to 7726"]}
+  - {id: tm, name: Platform and registrar takedown, sub: ["impersonation forms, registrar and host,", "with the trademark registration number"]}
+  - {id: acted, name: ["Removed?"], kind: decision}
+  - {id: legal, name: Legal escalation, sub: ["UDRP: transfer · URS: suspension", "(new gTLDs) · court action"], kind: allowed}
+  - {id: site, name: ["Where is", "the data?"], kind: decision}
+  - {id: operator, name: Takedown to operator and host, sub: Legal approves each request}
+  - {id: fbi, name: Do not contact the operators, sub: report the leak site to the FBI, kind: finding}
+edges:
+  - {from: found, to: what}
+  - {from: what, from_port: W, to: phish, label: [collects credentials, or money]}
+  - {from: what, from_port: S, to: tm, label: uses the brand only}
+  - {from: what, from_port: E, to: site, label: [posts the, organization's data]}
+  - {from: phish, to: block}
+  - {from: tm, to: acted}
+  - {from: acted, from_port: S, to: legal, label: "no"}
+  - {from: site, from_port: W, to: operator, label: third-party site}
+  - {from: site, from_port: E, to: fbi, label: criminal leak site}

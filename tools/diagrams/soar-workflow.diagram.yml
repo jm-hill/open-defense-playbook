@@ -1,0 +1,27 @@
+slug: soar-workflow
+title: SOAR workflow
+subtitle: "Dashed: approval and feedback"
+desc: >-
+  SOAR workflow: an alert flows to enrichment, then a decision point. High-confidence, reversible cases go to
+  automated containment, and an analyst approves any release of that containment; everything else goes to
+  analyst review. Both paths end in a ticket update and notification, with a feedback loop to detection tuning.
+nodes:
+  - {id: alert, name: Alert, sub: SIEM / EDR / user report}
+  - {id: enrich, name: Enrichment, sub: ["reputation, WHOIS age,", "host + user context"]}
+  - {id: decide, name: ["High confidence", "and reversible?"], kind: decision}
+  - {id: auto, name: Automated containment, sub: ["isolate host, block IOC,", "snapshot VM"], kind: focal}
+  - {id: analyst, name: Analyst review, sub: ["confirm, set severity,", "choose action"]}
+  - {id: ticket, name: Ticket + notification, sub: ["case record, on-call page,", "incident channel"]}
+  - {id: tune, name: Detection tuning, sub: "false positives, new rules", kind: allowed}
+rows:
+  - [ticket, tune]
+edges:
+  - {from: alert, to: enrich}
+  - {from: enrich, to: decide}
+  - {from: decide, from_port: W, to: auto, label: "yes"}
+  - {from: decide, from_port: E, to: analyst, label: [no /, critical asset], label_at: tail}
+  - {from: auto, to: analyst, label: [analyst approves, release of containment], dashed: true}
+  - {from: auto, to: ticket}
+  - {from: analyst, to: ticket}
+  - {from: ticket, to: tune}
+  - {from: tune, to: alert, feedback: true, label: feedback, dashed: true, status: allowed}

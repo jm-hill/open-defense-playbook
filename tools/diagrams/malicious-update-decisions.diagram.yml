@@ -1,0 +1,43 @@
+slug: malicious-update-decisions
+title: Malicious Software Update play decisions
+subtitle: "Find every copy, then decide where it ran · numbers are play steps"
+desc: >-
+  Decision flow for the Malicious Software Update or Package play. Record the product or package, the bad
+  versions, and the indicators (Identification 1), then search the inventory and SBOMs, lockfiles, build logs
+  and artifact caches, and endpoint and server inventories for those versions, with the install time on each
+  system (Identification 2 to 5). Stop automatic updates or exclude the bad versions, remove them from internal
+  registries and caches, and stop the pipelines that use them (Containment 1 to 3). For each system, decide
+  whether the malicious code ran (Identification 6). Where it ran: isolate the system (Containment 4), search
+  logs for the indicators from the first install time (Identification 7), revoke every secret the system or
+  build could read (Containment 5, Identification 8), and later install the system again from a known-good
+  image (Remediation 4). Where it only arrived: install the last known-good or the verified fixed version
+  (Remediation 1). If your own releases include the bad version, stop distributing them and build them again
+  from clean dependencies (Containment 6, Remediation 6). Finally pin dependencies by version and hash and
+  container images by digest (Remediation 2 and 3).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: Advisory names a bad version, kind: terminal}
+  - {id: find, name: Find every copy, sub: ["(Identification 2 to 5) inventory, SBOMs, lockfiles,", "build logs, caches; install time per system"]}
+  - {id: stop, name: Stop new installs, sub: ["(Containment 1 to 3) updates off or bad versions", "excluded; registries cleaned; pipelines paused"], kind: focal}
+  - {id: ran, name: ["Did the code run", "on this system?"], kind: decision}
+  - {id: iso, name: Isolate and hunt from first install, sub: ["(Containment 4; Identification 7)", "EDR, proxy, DNS logs"], kind: finding}
+  - {id: sec, name: Revoke every secret it could read, sub: ["(Containment 5; Identification 8) cloud keys,", "tokens, signing keys, passwords"], kind: finding}
+  - {id: reinst, name: Install the system again, sub: (Remediation 4) known-good image}
+  - {id: ver, name: Install a known-good version, sub: ["(Remediation 1) last good, or the", "vendor fix after it is verified"]}
+  - {id: rel, name: ["Your releases", "include it?"], kind: decision}
+  - {id: rebuild, name: Stop distribution and build again, sub: ["(Containment 6; Remediation 6)", "from clean dependencies, signed"]}
+  - {id: pin, name: Pin versions and hashes, sub: ["(Remediation 2, 3) lockfile hashes,", "images by digest"], kind: allowed}
+edges:
+  - {from: start, to: find, label: (Identification 1)}
+  - {from: find, to: stop}
+  - {from: stop, to: ran, label: (6)}
+  - {from: ran, from_port: W, to: iso, label: "yes"}
+  - {from: ran, from_port: E, to: ver, label: "no: only installed"}
+  - {from: iso, to: sec}
+  - {from: sec, to: reinst}
+  - {from: reinst, to: rel}
+  - {from: ver, to: rel}
+  - {from: rel, from_port: E, to: rebuild, label: "yes"}
+  - {from: rel, from_port: S, to: pin, label: "no"}
+  - {from: rebuild, to: pin}

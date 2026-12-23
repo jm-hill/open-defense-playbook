@@ -1,0 +1,45 @@
+slug: rogue-ap-decisions
+title: Rogue or Look-Alike AP play decisions
+subtitle: "Two cases with different risks · numbers are play steps"
+desc: >-
+  Decision flow for the Rogue or Look-Alike Wireless Access Point play. Record the device's BSSID, network
+  name, channel, security, and signal strength, and compare the BSSID with the approved list (Identification 1
+  and 2); an approved access point needs no response. Then decide the case (Identification 3 and 4). A rogue
+  access point is plugged into your wired network: shut down its switch port, then find it, photograph it, and
+  remove it as evidence (Containment 1 and 2, Identification 5 and 7); if staff installed it for convenience,
+  talk with them and give them an approved option (Remediation 5). A look-alike broadcasts your network name
+  from outside: find it by signal strength, list the clients that connected, and make new passwords for those
+  accounts (Identification 5 and 6, Containment 5); use the controller's containment feature only where the
+  law permits, and tell staff the approved network names (Containment 3 and 4); make managed devices check the
+  RADIUS server certificate and move to EAP-TLS (Remediation 1 to 3). Both cases end with port security,
+  unused ports shut down, and Protected Management Frames (long-term 1 and 2).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: Unknown access point or your network name from a new BSSID, kind: terminal}
+  - {id: rec, name: Record BSSID and compare with the approved list, sub: ["(Identification 1, 2) network name,", "channel, security, signal strength"]}
+  - {id: appr, name: ["On the", "approved list?"], kind: decision}
+  - {id: ok, name: No response needed, sub: record the check}
+  - {id: case, name: ["On your wired", "network?"], kind: decision}
+  - {id: port, name: Shut down its switch port, sub: ["(Containment 1) leave the port", "configuration as evidence"], kind: focal}
+  - {id: find, name: "Find, photograph, remove it", sub: ["(Identification 5, 7; Containment 2)", "keep it as evidence"]}
+  - {id: staff, name: If staff put it there, sub: ["(Remediation 5) talk with them,", "give them an approved option"]}
+  - {id: loc, name: Find it by signal strength, sub: ["(Identification 5, 6) list the", "clients that connected"]}
+  - {id: pwd, name: New passwords for those accounts, sub: (Containment 5), kind: finding}
+  - {id: law, name: Containment only where the law permits, sub: ["(3, 4) tell staff the approved", "network names"]}
+  - {id: eap, name: RADIUS certificate checks and EAP-TLS, sub: (Remediation 1 to 3)}
+  - {id: lt, name: Port security and Protected Management Frames, sub: "(long-term 1, 2)", kind: allowed}
+edges:
+  - {from: start, to: rec}
+  - {from: rec, to: appr}
+  - {from: appr, from_port: E, to: ok, label: "yes"}
+  - {from: appr, from_port: S, to: case, label: "no"}
+  - {from: case, from_port: W, to: port, label: "yes: rogue"}
+  - {from: case, from_port: E, to: loc, label: "no: look-alike"}
+  - {from: port, to: find}
+  - {from: find, to: staff}
+  - {from: loc, to: pwd}
+  - {from: pwd, to: law}
+  - {from: law, to: eap}
+  - {from: staff, to: lt}
+  - {from: eap, to: lt}

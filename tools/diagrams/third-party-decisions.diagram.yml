@@ -1,0 +1,42 @@
+slug: third-party-decisions
+title: Third-Party Compromise play decisions
+subtitle: "Cut the vendor's paths first, even if the vendor says they are safe · numbers are play steps"
+desc: >-
+  Decision flow for the Third-Party Compromise play. Get the vendor's facts in writing, list every vendor
+  connection and the data the vendor holds, and compare those fields with the contract (Identification 1 to 4).
+  Disable the vendor's accounts, VPN profiles, and API keys even if the vendor says its access is not affected
+  (Containment 1). Decide the case. For a breach at the vendor, examine the logs on each vendor path during the
+  exposure window and give new values to every credential the vendor held or could read (Identification 5,
+  Containment 5 to 7). For a compromised product the organization runs, find every host with the affected
+  version, follow the vendor or CISA guidance, isolate or shut down those hosts or stop their traffic, and add
+  the published IOCs to firewall, DNS, and EDR rules (Identification 6 and 7, Containment 2 to 4). If someone
+  used vendor access inside the organization, start the Large-Scale Compromise play (Containment 8). Keep vendor
+  access disabled until the vendor shows its environment is clean, and give it back with named accounts, MFA,
+  time limits, and logging (long-term 1 and 2), then update the contract terms (Remediation 4).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: Vendor breach notice or an advisory for a vendor product, kind: terminal}
+  - {id: facts, name: Facts in writing; list vendor paths and data, sub: ["(Identification 1 to 4) compare the", "data fields with the contract"]}
+  - {id: cut, name: "Disable vendor accounts, VPN, API keys", sub: ["(Containment 1) even if the vendor", "says its access is not affected"], kind: focal}
+  - {id: kind, name: ["Breach at the vendor, or", "a product you run?"], kind: decision}
+  - {id: paths, name: Examine each vendor path, sub: ["(Identification 5) activity in the", "vendor's exposure window"]}
+  - {id: creds, name: New values for vendor-held credentials, sub: (Containment 5 to 7)}
+  - {id: hosts, name: Find hosts with the affected version, sub: ["(Identification 6, 7) compare", "the published IOCs"]}
+  - {id: iso, name: Isolate or shut down those hosts, sub: ["(Containment 2 to 4) vendor or CISA", "guidance; IOC rules"]}
+  - {id: used, name: ["Vendor access used", "inside the network?"], kind: decision}
+  - {id: lsc, name: Large-Scale Compromise play, sub: (Containment 8), kind: finding}
+  - {id: back, name: Access back only with evidence, sub: ["(long-term 1, 2; Remediation 4) named", "accounts, MFA, time limits; new contract terms"], kind: allowed}
+edges:
+  - {from: start, to: facts}
+  - {from: facts, to: cut}
+  - {from: cut, to: kind}
+  - {from: kind, from_port: W, to: paths, label: breach at the vendor}
+  - {from: kind, from_port: E, to: hosts, label: product you run}
+  - {from: paths, to: creds}
+  - {from: hosts, to: iso}
+  - {from: creds, to: used}
+  - {from: iso, to: used}
+  - {from: used, from_port: E, to: lsc, label: "yes"}
+  - {from: used, from_port: S, to: back, label: "no"}
+  - {from: lsc, to: back}

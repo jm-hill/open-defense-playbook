@@ -1,0 +1,38 @@
+slug: genai-decisions
+title: "GenAI Tool Incident play decisions"
+subtitle: "Data sent out, or instructions sent in · numbers are play steps"
+desc: >-
+  Decision flow for the GenAI Tool Incident play. Record the tool, account, and time, and export the prompts,
+  responses, and tool-call logs (Identification 1 and 2). Decide the case. If staff sent data to an AI tool,
+  list and classify the data and record the provider's account type and retention terms (Identification 3 to
+  5); revoke and replace any secret that appeared, ask the provider to delete the conversation, and add a proxy
+  or DLP rule that refuses uploads to an unapproved service (Containment 3, 5, and 6). If an injection made an
+  assistant or agent act, find the content that carried the instructions, list the agent's tools and
+  permissions, and mark the actions no one asked for (Identification 6 to 8); disable the agent's tool
+  connections, remove the injected content, remove the links and permissions the agent created, and revoke
+  exposed secrets (Containment 1 to 4). Then give the assistant only the tools and data its task needs, require
+  a person to approve actions that send data out or change records, mark outside content as untrusted, and log
+  every call (Remediation 1 to 4). Turn tool connections back on one at a time and test with the injected
+  content (Recovery 1 and 2).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: "Data in an AI tool, or an agent acting on its own", kind: terminal}
+  - {id: rec, name: "Export prompts, responses, tool calls", sub: ["(Identification 1, 2) tool,", "account, and time"]}
+  - {id: kind, name: ["Data sent out, or", "instructions sent in?"], kind: decision}
+  - {id: data, name: "Classify what left", sub: ["(Identification 3 to 5) data class; the", "provider's account type and retention"]}
+  - {id: dc, name: "Revoke secrets, ask for deletion", sub: ["(Containment 3, 5, 6) proxy or DLP rule", "for the unapproved service"], kind: finding}
+  - {id: inj, name: "Find the injected content", sub: ["(Identification 6 to 8) the agent's tools", "and permissions; unrequested actions"]}
+  - {id: ic, name: "Disable tool connections", sub: ["(Containment 1 to 4) remove the content, the agent's", "links and permissions; revoke secrets"], kind: focal}
+  - {id: rem, name: "Least tools and a human approval", sub: ["(Remediation 1 to 4) outside content", "marked untrusted; every call logged"], kind: allowed}
+  - {id: rec2, name: "Reconnect one tool at a time", sub: ["(Recovery 1, 2) test with the", "injected content from this incident"]}
+edges:
+  - {from: start, to: rec}
+  - {from: rec, to: kind}
+  - {from: kind, from_port: W, to: data, label: "data sent out"}
+  - {from: kind, from_port: E, to: inj, label: "injection"}
+  - {from: data, to: dc}
+  - {from: inj, to: ic}
+  - {from: dc, to: rem}
+  - {from: ic, to: rem}
+  - {from: rem, to: rec2}

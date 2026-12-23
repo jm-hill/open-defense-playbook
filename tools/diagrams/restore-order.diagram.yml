@@ -1,0 +1,32 @@
+slug: restore-order
+title: Default restore order
+subtitle: "Section 17.4 · each layer depends on the ones above it; use the BIA order when it exists"
+desc: >-
+  Default restore order from Section 17.4 as a dependency chain. Life-safety clearance comes first, before
+  staff enter a damaged facility. Then the core network, internet access, and the out-of-band management path.
+  Then identity, DNS, DHCP, and time synchronization, because Kerberos rejects authentication when clocks
+  differ by more than the allowed skew. Then logging and monitoring, and the backup system at the recovery
+  site. Then applications in BIA priority order. For each restored system, compare it with its RPO and record
+  the data lost, do the IOC check if an attack caused the outage, and start its backups. Last, restore the
+  remaining systems and return users.
+direction: DOWN
+nodes:
+  - {id: safety, name: 1. Life-safety clearance, sub: before staff enter a damaged facility, kind: terminal}
+  - {id: net, name: 2. Core network, sub: ["internet access, out-of-band", management path]}
+  - {id: ident, name: "3. Identity, DNS, DHCP, time", sub: ["Kerberos fails when clocks differ", "by more than the skew (5 min in AD)"], kind: focal}
+  - {id: logs, name: 4. Logging and monitoring, sub: before users return}
+  - {id: backup, name: 5. Backup system, sub: at the recovery site}
+  - {id: apps, name: 6. Applications, sub: in BIA priority order}
+  - {id: check, name: 7 to 9. Per restored system, sub: ["compare with its RPO, record data lost;", "IOC check if an attack caused it;", start its backups], kind: allowed}
+  - {id: rest, name: 10. Remaining systems, sub: then return users, kind: terminal}
+rows:
+  - [logs, backup]
+edges:
+  - {from: safety, to: net}
+  - {from: net, to: ident}
+  - {from: ident, to: logs}
+  - {from: ident, to: backup}
+  - {from: logs, to: apps}
+  - {from: backup, to: apps}
+  - {from: apps, to: check}
+  - {from: check, to: rest}

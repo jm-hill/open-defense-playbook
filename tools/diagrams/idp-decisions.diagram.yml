@@ -1,0 +1,38 @@
+slug: idp-decisions
+title: Identity Provider Compromise play decisions
+subtitle: "Sort accounts first, then undo the attacker's changes · numbers are play steps"
+desc: >-
+  Decision flow for the Identity Provider Compromise play. Export the sign-in and audit logs, find the
+  sources of the failed sign-ins, and list every account those sources tried (Identification 1 to 3). For
+  each account, check whether a sign-in from those sources passed the password check (Identification 4 and 5).
+  A password compromise (correct password, no session) gets a new password and revoked sessions and refresh
+  tokens (Containment 1 and 2). An account compromise (the attacker signed in) also follows the 15.1 identity
+  compromise steps (Containment 3), with its applications, data, and roles recorded (Identification 6). Then
+  search the audit log for IdP changes with no ticket and no owner (Identification 9 and 10); for each, set
+  the setting back and remove the roles, application credentials, and consent grants the attacker added
+  (Containment 4 to 7). Add policies that refuse the attacker's sources, legacy authentication, and device code
+  flow except for named devices (Containment 8 to 11). Long term, require phishing-resistant MFA for
+  administrators, number matching, and admin approval for risky consents.
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: "Password spray, MFA prompt floods, or a sign-in from an unknown source", kind: terminal}
+  - {id: src, name: List every account the sources tried, sub: ["(Identification 1 to 3) export the sign-in", "and audit logs first"]}
+  - {id: pass, name: ["Signed in, or only", "a correct password?"], kind: decision}
+  - {id: pwc, name: Password compromise, sub: ["(Containment 1, 2) new password,", "revoke sessions and refresh tokens"]}
+  - {id: acc, name: Account compromise, sub: ["(Containment 3) the 15.1 identity", "compromise steps; record its access (6)"], kind: finding}
+  - {id: chg, name: ["IdP changes with no", "ticket or owner?"], kind: decision}
+  - {id: undo, name: Undo the attacker's changes, sub: ["(4 to 7) settings back; remove roles,", "application credentials, consent grants"], kind: focal}
+  - {id: pol, name: Refuse what the attacker used, sub: ["(8 to 11) its sources, legacy authentication,", "device code flow except named devices"]}
+  - {id: lt, name: Phishing-resistant MFA for administrators, sub: ["(long-term 1 to 4) number matching;", "admin approval for risky consents"], kind: allowed}
+edges:
+  - {from: start, to: src}
+  - {from: src, to: pass, label: "(4, 5)"}
+  - {from: pass, from_port: W, to: pwc, label: correct password only}
+  - {from: pass, from_port: E, to: acc, label: signed in}
+  - {from: pwc, to: chg}
+  - {from: acc, to: chg}
+  - {from: chg, from_port: E, to: undo, label: "yes (9, 10)"}
+  - {from: chg, from_port: S, to: pol, label: "no"}
+  - {from: undo, to: pol}
+  - {from: pol, to: lt}

@@ -1,0 +1,42 @@
+slug: dns-hijack-decisions
+title: "Domain or DNS Hijack play decisions"
+subtitle: "Take the account back, then the records · numbers are play steps"
+desc: >-
+  Decision flow for the Domain or DNS Hijack play. Record the name servers, contacts, and status codes,
+  query the records from an outside resolver, and compare with the last known-good zone (Identification 1 to
+  3); export the registrar and DNS provider logs and record who changed what (Identification 4 and 5). If you
+  can sign in, make a new password and MFA enrollment from a clean device and remove the users, keys, and
+  contacts the attacker added (Containment 1 and 2); if you cannot, call the registrar's abuse or security
+  line (Containment 3). Set the name servers and records back and record each TTL (Containment 4 and 5). Search
+  Certificate Transparency logs; ask the CA to revoke each certificate the attacker got (Identification 6,
+  Containment 6). If users signed in through the redirect, revoke their sessions and make new passwords
+  (Identification 8, Containment 7). Then add transfer, update, and delete locks, a registry lock for critical
+  domains, phishing-resistant MFA, DNSSEC, CAA records, and automatic renewal (Remediation 1 to 6).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: "Unticketed DNS or registrar change", kind: terminal}
+  - {id: rec, name: "Record and compare", sub: ["(Identification 1 to 5) outside resolver", "answers; provider logs; who changed what"]}
+  - {id: signin, name: ["Can you sign in", "to the account?"], kind: decision}
+  - {id: take, name: "New password and MFA, remove attacker", sub: ["(Containment 1, 2) from a clean device;", "users, keys, contacts"], kind: focal}
+  - {id: call, name: "Call the registrar's security line", sub: "(Containment 3)", kind: finding}
+  - {id: set, name: "Set the records back", sub: ["(4, 5) name servers and records;", "record each TTL"]}
+  - {id: cert, name: ["Certificates the", "attacker got?"], kind: decision}
+  - {id: rev, name: "Ask the CA to revoke them", sub: ["(Identification 6, Containment 6)", "from the CT search"]}
+  - {id: users, name: ["Users signed in", "through the redirect?"], kind: decision}
+  - {id: sess, name: "Revoke sessions, new passwords", sub: "(Identification 8, Containment 7)", kind: finding}
+  - {id: rem, name: "Locks, MFA, DNSSEC, CAA", sub: ["(Remediation 1 to 6) registry lock for", "critical domains; automatic renewal"], kind: allowed}
+edges:
+  - {from: start, to: rec}
+  - {from: rec, to: signin}
+  - {from: signin, from_port: W, to: take, label: "yes"}
+  - {from: signin, from_port: E, to: call, label: "no"}
+  - {from: call, to: take, label: "once access is back"}
+  - {from: take, to: set}
+  - {from: set, to: cert}
+  - {from: cert, from_port: E, to: rev, label: "yes"}
+  - {from: cert, from_port: S, to: users, label: "no"}
+  - {from: rev, to: users}
+  - {from: users, from_port: E, to: sess, label: "yes"}
+  - {from: users, from_port: S, to: rem, label: "no"}
+  - {from: sess, to: rem}

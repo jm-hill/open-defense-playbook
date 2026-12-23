@@ -1,0 +1,176 @@
+site_name: Open Defense Playbook
+site_description: Cyber defense principles, detection, and incident response playbooks
+site_author: J.M. Hill
+copyright: "© 2025-2026 J.M. Hill. Text licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code MIT. ATT&amp;CK® © The MITRE Corporation."
+repo_url: https://github.com/jm-hill/open-defense-playbook
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  logo: assets/images/logo.svg
+  favicon: assets/images/favicon.svg
+  font:
+    text: IBM Plex Sans
+    code: IBM Plex Mono
+  features:
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+extra_css:
+  - stylesheets/extra.css
+
+# Report links to missing headings as warnings, so mkdocs build --strict fails on them.
+validation:
+  anchors: warn
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Home: index.md
+  - Foundations:
+      - "1. Purpose and Scope": foundations/01-purpose-and-scope.md
+      - "2. Core Security Principles": foundations/02-core-security-principles.md
+      - "3. Threat Landscape Overview": foundations/03-threat-landscape.md
+      - "4. Cryptography & Data Protection": foundations/04-cryptography-and-data-protection.md
+      - "5. Threat Modeling Frameworks": foundations/05-threat-modeling-frameworks.md
+      - "6. Human Factors & Governance": foundations/06-human-factors-and-governance.md
+  - Defense:
+      - "7. Network & System Protection": defense/07-network-and-system-protection.md
+      - "8. Monitoring, Detection, and Logging": defense/08-monitoring-detection-and-logging.md
+      - "11. Kill Chain → Defensive Control Mapping": defense/11-kill-chain-control-mapping.md
+      - "12. Automation & SOAR Opportunities": defense/12-automation-and-soar.md
+  - Incident Response:
+      - "9. Incident Response Framework": incident-response/09-incident-response-framework.md
+      - "10. Incident Response Playbooks": incident-response/10-incident-response-playbooks.md
+      - Playbooks:
+          - "10.1 Endpoint & Host":
+              - "Windows Intrusion Response": incident-response/playbooks/endpoint-host/windows-intrusion.md
+              - "Unix / Linux Intrusion Response": incident-response/playbooks/endpoint-host/unix-linux-intrusion.md
+              - "Windows Malware Detection Response": incident-response/playbooks/endpoint-host/windows-malware-detection.md
+              - "Resource Hijacking (Cryptojacking) Response": incident-response/playbooks/endpoint-host/resource-hijacking.md
+              - "IoT or Embedded Device Compromise Response": incident-response/playbooks/endpoint-host/iot-embedded-device-compromise.md
+          - "10.2 Network-Centric":
+              - "DDoS Attack Response": incident-response/playbooks/network/ddos-attack.md
+              - "Malicious Network Behavior Response": incident-response/playbooks/network/malicious-network-behavior.md
+              - "Large-Scale Compromise Response": incident-response/playbooks/network/large-scale-compromise.md
+              - "Worm Infection Response": incident-response/playbooks/network/worm-infection.md
+              - "Edge Device or VPN Appliance Compromise Response": incident-response/playbooks/network/edge-device-compromise.md
+              - "Rogue or Look-Alike Wireless Access Point Response": incident-response/playbooks/network/rogue-wireless-access-point.md
+          - "10.3 Web, Data & Integrity":
+              - "Website Defacement Response": incident-response/playbooks/web-data-integrity/website-defacement.md
+              - "Information Leakage Response": incident-response/playbooks/web-data-integrity/information-leakage.md
+              - "Trademark Infringement Response": incident-response/playbooks/web-data-integrity/trademark-infringement.md
+              - "Web Application Compromise Response": incident-response/playbooks/web-data-integrity/web-application-compromise.md
+              - "GenAI Tool Incident Response": incident-response/playbooks/web-data-integrity/genai-tool-incident.md
+          - "10.4 Social Engineering, Fraud & Email":
+              - "Social Engineering Response": incident-response/playbooks/social-engineering-email/social-engineering.md
+              - "Employee / Collaborator Phishing Response": incident-response/playbooks/social-engineering-email/employee-collaborator-phishing.md
+              - "Customer Phishing Response": incident-response/playbooks/social-engineering-email/customer-phishing.md
+              - "Business Email Compromise (BEC) Response": incident-response/playbooks/social-engineering-email/business-email-compromise-bec.md
+              - "Scam Response": incident-response/playbooks/social-engineering-email/scam.md
+          - "10.5 Ransomware & Extortion":
+              - "Ransomware Response": incident-response/playbooks/ransomware-extortion/ransomware.md
+              - "Blackmail / Extortion Response": incident-response/playbooks/ransomware-extortion/blackmail-extortion.md
+              - "Backup or Hypervisor Compromise Response": incident-response/playbooks/ransomware-extortion/backup-hypervisor-compromise.md
+              - "Destructive Attack (Wiper) Response": incident-response/playbooks/ransomware-extortion/destructive-wiper-attack.md
+          - "10.6 Mobile, Insider & Third-Party":
+              - "Smartphone Malware Response": incident-response/playbooks/mobile-insider-third-party/smartphone-malware.md
+              - "Insider Abuse Response": incident-response/playbooks/mobile-insider-third-party/insider-abuse.md
+              - "Third-Party Compromise Response": incident-response/playbooks/mobile-insider-third-party/third-party-compromise.md
+              - "Red Team Detection Response": incident-response/playbooks/mobile-insider-third-party/red-team-detection.md
+              - "Lost or Stolen Device Response": incident-response/playbooks/mobile-insider-third-party/lost-stolen-device.md
+              - "Malicious Software Update or Package Response": incident-response/playbooks/mobile-insider-third-party/malicious-software-update.md
+              - "Source Code Repository or CI/CD Pipeline Compromise Response": incident-response/playbooks/mobile-insider-third-party/source-code-pipeline-compromise.md
+          - "10.7 Vulnerability Management":
+              - "Critical Vulnerability Prioritization (CTI-Driven)": incident-response/playbooks/vulnerability-management/critical-vulnerability-prioritization-cti-driven.md
+          - "10.9 Physical & Environmental":
+              - "Facility / Environmental Incident Response": incident-response/playbooks/physical-environmental/facility-environmental.md
+          - "10.10 Identity & Access":
+              - "Identity Provider Compromise Response": incident-response/playbooks/identity-access/identity-provider-compromise.md
+              - "Session Token Theft Response": incident-response/playbooks/identity-access/session-token-theft.md
+              - "Customer Account Takeover (Credential Stuffing) Response": incident-response/playbooks/identity-access/customer-account-takeover.md
+          - "10.11 Cloud & Internet Infrastructure":
+              - "Cloud Account or Storage Exposure Response": incident-response/playbooks/cloud-infrastructure/cloud-account-storage-exposure.md
+              - "Domain or DNS Hijack Response": incident-response/playbooks/cloud-infrastructure/domain-dns-hijack.md
+              - "Certificate Authority Compromise or Certificate Expiry Outage Response": incident-response/playbooks/cloud-infrastructure/certificate-authority-compromise-expiry.md
+  - Program:
+      - "13. Policies & Organizational Integration": program/13-policies-and-organizational-integration.md
+      - "14. Metrics, Governance, and Continuous Improvement": program/14-metrics-governance-continuous-improvement.md
+      - "15. Specialized Environments": program/15-specialized-environments.md
+      - "17. Business Continuity & Disaster Recovery": program/17-business-continuity-and-disaster-recovery.md
+      - "16. Executive Summary": program/16-executive-summary.md
+  - Assessment & Audit:
+      - Overview: assessment-audit/overview.md
+      - "Audits, Assessments & Tests": assessment-audit/assessment-types.md
+      - "Audit Engagement Runbook": assessment-audit/audit-engagement.md
+      - "Audit Readiness": assessment-audit/audit-readiness.md
+      - "Findings & Reporting": assessment-audit/findings-and-reporting.md
+      - "Risk Assessment & Risk Register": assessment-audit/risk-assessment.md
+      - "Audit & Compliance Glossary": assessment-audit/glossary.md
+  - Investigations:
+      - Overview: investigations/overview.md
+      - "Legal Process (US)": investigations/legal-process.md
+      - "Forensic Methodology & Quality": investigations/forensic-methodology.md
+      - "Reporting & Testimony": investigations/reporting-and-testimony.md
+      - "Open-Source Investigation": investigations/osint.md
+      - "Child Exploitation Investigations": investigations/child-exploitation.md
+      - "Cryptocurrency Tracing": investigations/cryptocurrency-tracing.md
+      - "Ransomware Investigations": investigations/ransomware-investigations.md
+      - "Mobile Device Acquisition": investigations/mobile-acquisition.md
+      - "International Cooperation": investigations/international-cooperation.md
+      - "Investigator Wellness": investigations/investigator-wellness.md
+      - "Forensics Glossary": investigations/glossary.md
+  - Appendices:
+      - Overview: appendices/index.md
+      - "Appendix A: Universal Incident Response Methodology (IRM) Template": appendices/a-universal-irm-template.md
+      - "Appendix B: Severity & Impact Matrix": appendices/b-severity-impact-matrix.md
+      - "Appendix C: Incident Response Framework Alignment": appendices/c-ir-framework-alignment.md
+      - "Appendix D: Threat Modeling & Adversary Frameworks": appendices/d-threat-modeling-adversary-frameworks.md
+      - "Appendix E: Threat Intelligence Sources": appendices/e-threat-intelligence-sources.md
+      - "Appendix F: Communications & Notification Templates":
+          - appendices/f-communications-templates.md
+          - "Executive Incident Summary": appendices/communications/executive-incident-summary.md
+          - "Regulator Notification": appendices/communications/regulator-notification.md
+          - "Customer Disclosure": appendices/communications/customer-disclosure.md
+          - "Law Enforcement Contact": appendices/communications/law-enforcement-contact.md
+          - "Internal Stakeholder Update": appendices/communications/internal-stakeholder-update.md
+          - "Post-Incident Report": appendices/communications/post-incident-report.md
+      - "Appendix G: Continuous Improvement & Metrics": appendices/g-continuous-improvement-metrics.md
+      - "Appendix H: Use and Misuse of Generative AI in Cybersecurity": appendices/h-generative-ai-in-cybersecurity.md
+      - "Appendix I: Security Control Frameworks": appendices/i-security-control-frameworks.md
+      - "Appendix J: Application Security Reference": appendices/j-application-security-reference.md
+      - "Appendix K: Network Defense Reference": appendices/k-network-defense-reference.md
+      - "Appendix L: ATT&CK Coverage": appendices/l-attack-coverage.md
+      - "Appendix M: Evidence Handling & Chain of Custody": appendices/m-evidence-handling.md
+      - "Appendix N: US Legal Considerations for Responders": appendices/n-us-legal-considerations.md
+      - "Appendix O: Privacy Law Reference": appendices/o-privacy-law-reference.md
+      - "Appendix P: Operating System Hardening Reference": appendices/p-operating-system-hardening.md
+      - "Appendix Q: Glossary": appendices/q-glossary.md
+      - "Appendix R: EU Incident Reporting": appendices/r-eu-incident-reporting.md
+  - References: references.md

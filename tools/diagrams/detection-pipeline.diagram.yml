@@ -1,0 +1,41 @@
+slug: detection-pipeline
+title: Detection pipeline
+subtitle: "Solid: data flow · dashed: alerts and feedback"
+desc: >-
+  Detection pipeline: logs from network, endpoint, application, identity provider, and cloud sources go to
+  collection, which also raises a missing-data alert when a source goes quiet. Collection feeds correlation and
+  detection rules, which threat intelligence enriches. Rules raise an alert, and triage decides: a true positive
+  goes to response under the Section 9 lifecycle, a false positive goes to tuning. Lessons learned from response
+  also go to tuning, and tuning feeds back into the detection rules.
+nodes:
+  - {id: net, name: Network, sub: "firewall, IDS, DNS"}
+  - {id: end, name: Endpoint, sub: "EDR, OS event logs"}
+  - {id: app, name: Applications, sub: "web, database"}
+  - {id: idp, name: Identity provider, sub: "sign-ins, audit log"}
+  - {id: cloud, name: Cloud, sub: audit and API logs}
+  - {id: collect, name: Collection, sub: shippers to the SIEM}
+  - {id: gap, name: Missing-data alert, sub: no new events from a source, kind: finding}
+  - {id: intel, name: Threat intelligence, sub: "reputation, known indicators", kind: store}
+  - {id: corr, name: Correlation and detection rules, sub: SIEM analytics, kind: focal}
+  - {id: alert, name: Alert}
+  - {id: triage, name: ["Triage: true or", "false positive?"], kind: decision}
+  - {id: resp, name: Response, sub: Section 9 lifecycle}
+  - {id: tune, name: Tuning, sub: "new rules, fewer false positives", kind: allowed}
+rows:
+  - [collect, gap]
+  - [resp, tune]
+edges:
+  - {from: net, to: collect}
+  - {from: end, to: collect}
+  - {from: app, to: collect}
+  - {from: idp, to: collect}
+  - {from: cloud, to: collect}
+  - {from: collect, to: corr}
+  - {from: collect, to: gap, label: source quiet, dashed: true, status: finding}
+  - {from: intel, to: corr, label: enrichment}
+  - {from: corr, to: alert}
+  - {from: alert, to: triage}
+  - {from: triage, from_port: W, to: resp, label: true positive}
+  - {from: triage, from_port: E, to: tune, label: false positive}
+  - {from: resp, to: tune, label: lessons learned, dashed: true}
+  - {from: tune, to: corr, feedback: true, label: feedback, dashed: true, status: allowed}

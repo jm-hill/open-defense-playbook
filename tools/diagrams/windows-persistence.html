@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Windows persistence locations</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #F7F9FB; padding: 2rem; }
+    svg { display: block; width: 100%; min-width: 800px; }
+    .sans { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 1180 752" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wp-title wp-desc">
+    <title id="wp-title">Windows persistence locations</title>
+    <desc id="wp-desc">Where Windows persistence lives, for Windows Intrusion Remediation step 2 and Windows Malware Detection Remediation step 3. Eight cards, each with the location, commands that list it, and the event that records a new item. Accounts: net user and net localgroup administrators, or Get-ADUser for the domain; Security events 4720, 4728, and 4732. Windows services: under HKLM\SYSTEM\CurrentControlSet\Services; sc query or Get-CimInstance Win32_Service; System event 7045. Scheduled tasks: C:\Windows\System32\Tasks; schtasks /query or Get-ScheduledTask; Security event 4698. Run and RunOnce keys under HKLM and HKCU Software\Microsoft\Windows\CurrentVersion; reg query or the Autoruns Logon tab; Sysmon event 13. Startup folders under %APPDATA% and %ProgramData%; dir or Autoruns; Sysmon event 11. WMI event subscriptions in the root\subscription namespace; Get-CimInstance for __EventFilter and consumers; Sysmon events 19, 20, and 21. Remote access tools such as AnyDesk and ScreenConnect; the installed programs and services list or the EDR inventory; a new service or outbound connection. Named file streams: Get-Item -Stream * or dir /r; Sysmon event 15. Autoruns from your own media lists all of them in one pass.</desc>
+    <rect x="0" y="0" width="1180" height="752" fill="#F7F9FB"/>
+    <text x="28" y="42" class="sans" fill="#16263A" font-size="22" font-weight="600">Windows persistence locations</text>
+    <text x="28" y="64" class="mono" fill="#52677D" font-size="11">Windows Intrusion Remediation 2, Windows Malware Detection Remediation 3 · check every place</text>
+    
+    <rect x="28" y="96" width="560" height="138" rx="6" fill="#F7F9FB" stroke="#16263A" stroke-width="1.1"/>
+    <text x="46" y="124" class="sans" font-size="16" font-weight="600" fill="#16263A">Accounts</text>
+    <text x="46" y="146" class="mono" font-size="11" fill="#52677D">local and domain users, group membership</text>
+    <text x="46" y="172" class="mono" font-size="11" fill="#A85F00" letter-spacing="0.04em">LIST</text>
+    <text x="92" y="172" class="mono" font-size="11" fill="#16263A">net user · net localgroup administrators</text>
+    <text x="92" y="188" class="mono" font-size="11" fill="#16263A">Get-ADUser -Filter * (domain)</text>
+    <text x="46" y="216" class="mono" font-size="11" fill="#2F7A4D" letter-spacing="0.04em">EVENT</text>
+    <text x="92" y="216" class="mono" font-size="11" fill="#16263A">Security 4720 created; 4728, 4732 added to a group</text>
+    <rect x="612" y="96" width="560" height="138" rx="6" fill="#F7F9FB" stroke="#16263A" stroke-width="1.1"/>
+    <text x="630" y="124" class="sans" font-size="16" font-weight="600" fill="#16263A">Windows services</text>
+    <text x="630" y="146" class="mono" font-size="11" fill="#52677D">HKLM\SYSTEM\CurrentControlSet\Services</text>
+    <text x="630" y="172" class="mono" font-size="11" fill="#A85F00" letter-spacing="0.04em">LIST</text>
+    <text x="676" y="172" class="mono" font-size="11" fill="#16263A">sc query type= service state= all</text>
+    <text x="676" y="188" class="mono" font-size="11" fill="#16263A">Get-CimInstance Win32_Service</text>
+    <text x="630" y="216" class="mono" font-size="11" fill="#2F7A4D" letter-spacing="0.04em">EVENT</text>
+    <text x="676" y="216" class="mono" font-size="11" fill="#16263A">System 7045 new service installed</text>
+    <rect x="28" y="250" width="560" height="138" rx="6" fill="#F7F9FB" stroke="#16263A" stroke-width="1.1"/>
+    <text x="46" y="278" class="sans" font-size="16" font-weight="600" fill="#16263A">Scheduled tasks</text>
+    <text x="46" y="300" class="mono" font-size="11" fill="#52677D">C:\Windows\System32\Tasks</text>
+    <text x="46" y="326" class="mono" font-size="11" fill="#A85F00" letter-spacing="0.04em">LIST</text>
+    <text x="92" y="326" class="mono" font-size="11" fill="#16263A">schtasks /query /fo LIST /v</text>
+    <text x="92" y="342" class="mono" font-size="11" fill="#16263A">Get-ScheduledTask</text>
+    <text x="46" y="370" class="mono" font-size="11" fill="#2F7A4D" letter-spacing="0.04em">EVENT</text>
+    <text x="92" y="370" class="mono" font-size="11" fill="#16263A">Security 4698 scheduled task created</text>
+    <rect x="612" y="250" width="560" height="138" rx="6" fill="#F7F9FB" stroke="#16263A" stroke-width="1.1"/>
+    <text x="630" y="278" class="sans" font-size="16" font-weight="600" fill="#16263A">Run and RunOnce keys</text>
+    <text x="630" y="300" class="mono" font-size="11" fill="#52677D">HKLM and HKCU \Software\Microsoft\Windows\CurrentVersion\Run, RunOnce</text>
+    <text x="630" y="326" class="mono" font-size="11" fill="#A85F00" letter-spacing="0.04em">LIST</text>
+    <text x="676" y="326" class="mono" font-size="11" fill="#16263A">reg query &lt;key&gt;</text>
+    <text x="676" y="342" class="mono" font-size="11" fill="#16263A">Autoruns: Logon tab</text>
+    <text x="630" y="370" class="mono" font-size="11" fill="#2F7A4D" letter-spacing="0.04em">EVENT</text>
+    <text x="676" y="370" class="mono" font-size="11" fill="#16263A">Sysmon 13 registry value set</text>
+    <rect x="28" y="404" width="560" height="138" rx="6" fill="#F7F9FB" stroke="#16263A" stroke-width="1.1"/>
+    <text x="46" y="432" class="sans" font-size="16" font-weight="600" fill="#16263A">Startup folders</text>
+    <text x="46" y="454" class="mono" font-size="11" fill="#52677D">%APPDATA% and %ProgramData% \Microsoft\Windows\Start Menu\Programs\Startup</text>
+    <text x="46" y="480" class="mono" font-size="11" fill="#A85F00" letter-spacing="0.04em">LIST</text>
+    <text x="92" y="480" class="mono" font-size="11" fill="#16263A">dir /a &lt;folder&gt;</text>
+    <text x="92" y="496" class="mono" font-size="11" fill="#16263A">Autoruns: Logon tab</text>
+    <text x="46" y="524" class="mono" font-size="11" fill="#2F7A4D" letter-spacing="0.04em">EVENT</text>
+    <text x="92" y="524" class="mono" font-size="11" fill="#16263A">Sysmon 11 file created in the folder</text>
+    <rect x="612" y="404" width="560" height="138" rx="6" fill="#F7F9FB" stroke="#16263A" stroke-width="1.1"/>
+    <text x="630" y="432" class="sans" font-size="16" font-weight="600" fill="#16263A">WMI event subscriptions</text>
+    <text x="630" y="454" class="mono" font-size="11" fill="#52677D">root\subscription: filter, consumer, binding</text>
+    <text x="630" y="480" class="mono" font-size="11" fill="#A85F00" letter-spacing="0.04em">LIST</text>
+    <text x="676" y="480" class="mono" font-size="11" fill="#16263A">Get-CimInstance -Namespace root/subscription</text>
+    <text x="676" y="496" class="mono" font-size="11" fill="#16263A">  -ClassName __EventFilter (and consumers)</text>
+    <text x="630" y="524" class="mono" font-size="11" fill="#2F7A4D" letter-spacing="0.04em">EVENT</text>
+    <text x="676" y="524" class="mono" font-size="11" fill="#16263A">Sysmon 19, 20, 21 WMI filter, consumer, binding</text>
+    <rect x="28" y="558" width="560" height="138" rx="6" fill="#F7F9FB" stroke="#16263A" stroke-width="1.1"/>
+    <text x="46" y="586" class="sans" font-size="16" font-weight="600" fill="#16263A">Remote access tools</text>
+    <text x="46" y="608" class="mono" font-size="11" fill="#52677D">AnyDesk, ScreenConnect, and similar on servers</text>
+    <text x="46" y="634" class="mono" font-size="11" fill="#A85F00" letter-spacing="0.04em">LIST</text>
+    <text x="92" y="634" class="mono" font-size="11" fill="#16263A">installed programs and services list</text>
+    <text x="92" y="650" class="mono" font-size="11" fill="#16263A">EDR software inventory</text>
+    <text x="46" y="678" class="mono" font-size="11" fill="#2F7A4D" letter-spacing="0.04em">EVENT</text>
+    <text x="92" y="678" class="mono" font-size="11" fill="#16263A">new service (7045) or new outbound connection</text>
+    <rect x="612" y="558" width="560" height="138" rx="6" fill="#F7F9FB" stroke="#16263A" stroke-width="1.1"/>
+    <text x="630" y="586" class="sans" font-size="16" font-weight="600" fill="#16263A">Named file streams</text>
+    <text x="630" y="608" class="mono" font-size="11" fill="#52677D">NTFS alternate data streams in folders the attacker used</text>
+    <text x="630" y="634" class="mono" font-size="11" fill="#A85F00" letter-spacing="0.04em">LIST</text>
+    <text x="676" y="634" class="mono" font-size="11" fill="#16263A">Get-Item &lt;folder&gt;\* -Stream *</text>
+    <text x="676" y="650" class="mono" font-size="11" fill="#16263A">dir /r</text>
+    <text x="630" y="678" class="mono" font-size="11" fill="#2F7A4D" letter-spacing="0.04em">EVENT</text>
+    <text x="676" y="678" class="mono" font-size="11" fill="#16263A">Sysmon 15 named stream created</text>
+    <text x="28" y="728" class="mono" font-size="11" fill="#52677D">One pass over all of them from your own media: autorunsc -accepteula -a * -c -h -s * (Sysinternals Autoruns, Windows Intrusion Identification step 8)</text>
+  </svg>
+</body>
+</html>

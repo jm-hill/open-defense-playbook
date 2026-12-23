@@ -1,0 +1,48 @@
+slug: unix-intrusion-decisions
+title: Unix / Linux Intrusion play decisions
+subtitle: "Evidence from outside the host first · numbers are play steps"
+desc: >-
+  Decision flow for the Unix / Linux Intrusion play. Do not trust the host's own tools; use static binaries
+  from trusted media, the EDR, or the hypervisor (Identification 1 and 2). For a VM, make a hypervisor snapshot
+  that includes memory, or suspend it to disk if the storage cannot make snapshots (Identification 4 and 5);
+  for a physical host, capture memory with LiME or AVML (Identification 3). Collect processes, connections,
+  logins, logs, persistence items, SUID binaries, package verification, and containers with a live response
+  collector, and find the initial access point (Identification 7 to 16). Disconnect the host at the hypervisor
+  or switch port without stopping or rebooting it, and disable start at boot for a VM (Containment 1 to 3);
+  if the service must stay available, let only its port and your analysis workstation through the host
+  firewall (Containment 4). Remove the attacker's SSH keys and accounts, and give new values to every secret
+  the host could read (Containment 5, 6, 9 to 11). For a Swarm node, drain it and examine the other nodes
+  (Containment 12 and 13). Then erase and reinstall the host, close the initial access point, and use new
+  container images referred to by digest (Remediation 1 to 4).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: Suspicious activity on a Linux host, kind: terminal}
+  - {id: tools, name: "Use your own tools, not the host's", sub: ["(Identification 1, 2) static binaries,", "EDR, or the hypervisor"]}
+  - {id: vm, name: ["Virtual", "machine?"], kind: decision}
+  - {id: snap, name: Snapshot with memory, sub: ["(4, 5) or suspend to disk if", "storage cannot snapshot"]}
+  - {id: mem, name: Capture memory, sub: (3) LiME or AVML}
+  - {id: coll, name: Collect with a live response tool, sub: ["(7 to 16) processes, connections, persistence,", "package checks, containers; initial access"]}
+  - {id: disc, name: Disconnect without stopping, sub: ["(Containment 1 to 3) virtual NIC or switch", "port; VM start at boot off"], kind: focal}
+  - {id: avail, name: ["Service must", "stay up?"], kind: decision}
+  - {id: fw, name: Host firewall allows only the service, sub: ["(4) and your analysis", "workstation"]}
+  - {id: creds, name: "Remove keys and accounts, new secrets", sub: ["(5, 6, 9 to 11) SSH keys, API tokens,", "database passwords, Docker secrets"], kind: finding}
+  - {id: swarm, name: ["Swarm", "node?"], kind: decision}
+  - {id: drain, name: Drain it and check other nodes, sub: "(12, 13)"}
+  - {id: rem, name: "Erase and reinstall, close the way in", sub: ["(Remediation 1 to 4) new images", "from trusted bases, by digest"], kind: allowed}
+edges:
+  - {from: start, to: tools}
+  - {from: tools, to: vm}
+  - {from: vm, from_port: W, to: snap, label: "yes"}
+  - {from: vm, from_port: E, to: mem, label: "no"}
+  - {from: snap, to: coll}
+  - {from: mem, to: coll}
+  - {from: coll, to: disc}
+  - {from: disc, to: avail}
+  - {from: avail, from_port: E, to: fw, label: "yes"}
+  - {from: avail, from_port: S, to: creds, label: "no"}
+  - {from: fw, to: creds}
+  - {from: creds, to: swarm}
+  - {from: swarm, from_port: E, to: drain, label: "yes"}
+  - {from: swarm, from_port: S, to: rem, label: "no"}
+  - {from: drain, to: rem}

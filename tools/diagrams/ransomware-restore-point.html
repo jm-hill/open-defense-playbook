@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Choosing the restore point</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #F7F9FB; padding: 2rem; }
+    svg { display: block; width: 100%; min-width: 800px; }
+    .sans { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 1120 492" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rp-title rp-desc">
+    <title id="rp-title">Choosing the restore point</title>
+    <desc id="rp-desc">A timeline of a ransomware incident from left to right: earliest attacker activity, then days or weeks of attacker activity (persistence, stolen credentials, data theft), then encryption, then detection. Backups are taken at regular points along the line. Backups made before the earliest attacker activity are clean, and the newest of them is the restore point. Backups made between the earliest attacker activity and the encryption are not encrypted but already hold the attacker's accounts, tasks, and tools, so restoring them brings the attacker back. Backups made after the encryption hold encrypted files.</desc>
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4F6478"/></marker>
+      <marker id="arrow-g" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2F7A4D"/></marker>
+    </defs>
+    <rect x="0" y="0" width="1120" height="492" fill="#F7F9FB"/>
+    <text x="28" y="42" class="sans" fill="#16263A" font-size="22" font-weight="600">Choosing the restore point</text>
+    <text x="28" y="64" class="mono" fill="#52677D" font-size="11">Ransomware Recovery step 2 · restore from before the earliest attacker activity, not only before the encryption</text>
+
+    <g transform="translate(0,22)">
+    <!-- phase bands -->
+    <rect x="60" y="110" width="300" height="150" rx="6" fill="rgba(47,122,77,0.07)" stroke="#2F7A4D" stroke-width="1"/>
+    <rect x="360" y="110" width="440" height="150" rx="6" fill="rgba(163,71,63,0.07)" stroke="#A3473F" stroke-width="1" stroke-dasharray="6,4"/>
+    <rect x="800" y="110" width="240" height="150" rx="6" fill="rgba(22,38,58,0.06)" stroke="#16263A" stroke-width="1"/>
+    <text x="210" y="132" text-anchor="middle" class="mono" fill="#2F7A4D" font-size="11" letter-spacing="0.06em">BEFORE THE ATTACKER</text>
+    <text x="580" y="132" text-anchor="middle" class="mono" fill="#A3473F" font-size="11" letter-spacing="0.06em">ATTACKER INSIDE, NOTHING ENCRYPTED YET</text>
+    <text x="920" y="132" text-anchor="middle" class="mono" fill="#16263A" font-size="11" letter-spacing="0.06em">ENCRYPTED</text>
+    <text x="580" y="150" text-anchor="middle" class="mono" fill="#52677D" font-size="11">often days or weeks: persistence, stolen credentials, data theft</text>
+
+    <!-- time axis -->
+    <line x1="40" y1="200" x2="1092" y2="200" stroke="#4F6478" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="1092" y="190" text-anchor="end" class="mono" fill="#52677D" font-size="11">time</text>
+
+    <!-- events -->
+    <line x1="360" y1="86" x2="360" y2="284" stroke="#A3473F" stroke-width="1.6"/>
+    <text x="360" y="80" text-anchor="middle" class="sans" fill="#A3473F" font-size="14" font-weight="600">Earliest attacker activity</text>
+    <line x1="800" y1="86" x2="800" y2="284" stroke="#16263A" stroke-width="1.6"/>
+    <text x="800" y="80" text-anchor="middle" class="sans" fill="#16263A" font-size="14" font-weight="600">Encryption</text>
+    <line x1="990" y1="160" x2="990" y2="240" stroke="#16263A" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="990" y="256" text-anchor="middle" class="mono" fill="#52677D" font-size="11">detected</text>
+
+    <!-- backups: clean -->
+    <g class="mono" font-size="11" text-anchor="middle">
+      <rect x="104" y="184" width="32" height="32" rx="4" fill="#EAF3EE" stroke="#2F7A4D" stroke-width="1.2"/>
+      <text x="120" y="204" fill="#2F7A4D">B1</text>
+      <rect x="224" y="184" width="32" height="32" rx="4" fill="#EAF3EE" stroke="#2F7A4D" stroke-width="2.4"/>
+      <text x="240" y="204" fill="#2F7A4D" font-weight="500">B2</text>
+      <!-- tainted -->
+      <rect x="434" y="184" width="32" height="32" rx="4" fill="#F7ECEB" stroke="#A3473F" stroke-width="1.2"/>
+      <text x="450" y="204" fill="#A3473F">B3</text>
+      <rect x="564" y="184" width="32" height="32" rx="4" fill="#F7ECEB" stroke="#A3473F" stroke-width="1.2"/>
+      <text x="580" y="204" fill="#A3473F">B4</text>
+      <rect x="694" y="184" width="32" height="32" rx="4" fill="#F7ECEB" stroke="#A3473F" stroke-width="1.2"/>
+      <text x="710" y="204" fill="#A3473F">B5</text>
+      <!-- encrypted -->
+      <rect x="884" y="184" width="32" height="32" rx="4" fill="#E3E8ED" stroke="#16263A" stroke-width="1.2"/>
+      <text x="900" y="204" fill="#16263A">B6</text>
+    </g>
+
+    <!-- restore point callout -->
+    <path d="M240 290 L240 222" stroke="#2F7A4D" stroke-width="1.6" fill="none" marker-end="url(#arrow-g)"/>
+
+    <!-- outcome cards -->
+    <g>
+      <rect x="60" y="300" width="300" height="130" rx="6" fill="#F7F9FB" stroke="#2F7A4D" stroke-width="1.4"/>
+      <text x="80" y="328" class="sans" fill="#2F7A4D" font-size="16" font-weight="600">Restore point: B2</text>
+      <text x="80" y="352" class="mono" fill="#52677D" font-size="11">the newest backup made before</text>
+      <text x="80" y="368" class="mono" fill="#52677D" font-size="11">the earliest attacker activity</text>
+      <text x="80" y="392" class="mono" fill="#52677D" font-size="11">later data comes from other sources,</text>
+      <text x="80" y="408" class="mono" fill="#52677D" font-size="11">or the business accepts its loss</text>
+
+      <rect x="380" y="300" width="400" height="130" rx="6" fill="#F7F9FB" stroke="#A3473F" stroke-width="1.4" stroke-dasharray="6,4"/>
+      <text x="400" y="328" class="sans" fill="#A3473F" font-size="16" font-weight="600">The trap: B3 to B5</text>
+      <text x="400" y="352" class="mono" fill="#52677D" font-size="11">files open normally, so these look safe</text>
+      <text x="400" y="368" class="mono" fill="#52677D" font-size="11">they already hold the attacker's accounts,</text>
+      <text x="400" y="384" class="mono" fill="#52677D" font-size="11">scheduled tasks, and tools</text>
+      <text x="400" y="408" class="mono" fill="#52677D" font-size="11">restoring one brings the attacker back</text>
+
+      <rect x="800" y="300" width="240" height="130" rx="6" fill="#F7F9FB" stroke="#16263A" stroke-width="1.4"/>
+      <text x="820" y="328" class="sans" fill="#16263A" font-size="16" font-weight="600">B6 and later</text>
+      <text x="820" y="352" class="mono" fill="#52677D" font-size="11">hold encrypted files</text>
+      <text x="820" y="376" class="mono" fill="#52677D" font-size="11">keep them as evidence;</text>
+      <text x="820" y="392" class="mono" fill="#52677D" font-size="11">do not restore from them</text>
+    </g>
+    </g>
+  </svg>
+</body>
+</html>

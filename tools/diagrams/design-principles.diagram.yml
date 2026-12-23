@@ -1,0 +1,51 @@
+slug: design-principles
+title: Design principles by what they do
+subtitle: "Section 2.2 · all 17 protect confidentiality, integrity, and availability; the table maps each to its main objective"
+desc: >-
+  The 17 design principles in Section 2.2 grouped by what they do. Limit who can act: least privilege,
+  complete mediation, fail-safe defaults, separation of duties, and minimize trust surface. Contain a failure:
+  isolation, domain separation, defense in depth, least common mechanism, modularity, and encapsulation. Keep
+  the system understandable: economy of mechanism, abstraction, data hiding, minimization, open design, and
+  psychological acceptability. All 17 protect the CIA triad; the table in Section 2.2 names the objective
+  each one protects most.
+direction: DOWN
+spacing: {node: 14, layer: 14}
+zones:
+  - {id: limit, label: "LIMIT WHO CAN ACT", nodes: [lp, cm, fsd, sod, mts]}
+  - {id: contain, label: "CONTAIN A FAILURE", nodes: [iso, ds, did, lcm, mod, enc]}
+  - {id: simple, label: "KEEP IT UNDERSTANDABLE", nodes: [eom, abs, dh, min, od, pa]}
+nodes:
+  - {id: lp, name: Least privilege, sub: only what the role needs, width: 250}
+  - {id: cm, name: Complete mediation, sub: check every access, width: 250}
+  - {id: fsd, name: Fail-safe defaults, sub: a failure denies access, width: 250}
+  - {id: sod, name: Separation of duties, sub: no one makes and approves, width: 250}
+  - {id: mts, name: Minimize trust surface, sub: fewer trusted parties, width: 250}
+  - {id: iso, name: Isolation, sub: a failure stays inside, width: 250}
+  - {id: ds, name: Domain separation, sub: enforcer apart from enforced, width: 250}
+  - {id: did, name: Defense in depth, sub: one failed layer is not enough, width: 250}
+  - {id: lcm, name: Least common mechanism, sub: share as little as possible, width: 250}
+  - {id: mod, name: Modularity, sub: replace one part alone, width: 250}
+  - {id: enc, name: Encapsulation, sub: reach data only through its interface, width: 250}
+  - {id: eom, name: Economy of mechanism, sub: simple enough to check, width: 250}
+  - {id: abs, name: Abstraction, sub: a simpler view to protect, width: 250}
+  - {id: dh, name: Data hiding, sub: expose only what callers need, width: 250}
+  - {id: min, name: Minimization, sub: run and keep only what is needed, width: 250}
+  - {id: od, name: Open design, sub: only keys are secret, width: 250}
+  - {id: pa, name: Psychological acceptability, sub: the secure way is the easy way, width: 250}
+edges: []
+layout_edges:
+  - [lp, cm]
+  - [cm, fsd]
+  - [fsd, sod]
+  - [sod, mts]
+  - [iso, ds]
+  - [ds, did]
+  - [did, lcm]
+  - [lcm, mod]
+  - [mod, enc]
+  - [eom, abs]
+  - [abs, dh]
+  - [dh, min]
+  - [min, od]
+  - [od, pa]
+elk_zone: {elk.alignment: TOP}

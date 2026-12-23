@@ -1,0 +1,128 @@
+name: release
+
+# Publishes a GitHub release with the playbook PDF and a zip of the PDF plus tools and templates.
+#
+# Runs when:
+#   - a pull request labeled release:major, release:minor, or release:patch is merged to main, or
+#   - a commit pushed to main has [release:major], [release:minor], or [release:patch] in its message, or
+#   - someone runs it manually (Actions > release > Run workflow), choosing the bump.
+# Any other push to main exits after the "decide" job without building anything.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Version part to increment"
+        type: choice
+        options: [major, minor, patch]
+        default: minor
+      notes:
+        description: "Optional text for the top of the release notes"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    outputs:
+      bump: ${{ steps.pick.outputs.bump }}
+    steps:
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          INPUT_BUMP: ${{ inputs.bump }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          bump=""
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            bump="$INPUT_BUMP"
+          else
+            # 1. Labels on the pull request that produced this commit.
+            labels=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" \
+                       --jq '[.[] | select(.merged_at != null) | .labels[].name] | join(" ")' || true)
+            for level in major minor patch; do
+              if [[ " $labels " == *" release:$level "* ]]; then bump="$level"; break; fi
+            done
+            # 2. Fallback: a [release:<level>] marker in the commit message.
+            if [ -z "$bump" ]; then
+              bump=$(printf '%s' "$COMMIT_MSG" | grep -oE '\[release:(major|minor|patch)\]' | head -1 | sed -E 's/\[release:(.*)\]/\1/' || true)
+            fi
+          fi
+          echo "bump=${bump}" >> "$GITHUB_OUTPUT"
+          if [ -n "$bump" ]; then echo "Release requested: $bump"; else echo "No release label or marker; skipping."; fi
+
+  release:
+    needs: decide
+    if: needs.decide.outputs.bump != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Next version
+        id: version
+        env:
+          BUMP: ${{ needs.decide.outputs.bump }}
+        run: |
+          set -euo pipefail
+          last=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -1)
+          last=${last:-v0.0.0}
+          IFS=. read -r major minor patch <<< "${last#v}"
+          case "$BUMP" in
+            major) major=$((major + 1)); minor=0; patch=0 ;;
+            minor) minor=$((minor + 1)); patch=0 ;;
+            patch) patch=$((patch + 1)) ;;
+          esac
+          next="v${major}.${minor}.${patch}"
+          if git rev-parse -q --verify "refs/tags/$next" >/dev/null; then
+            echo "::error::$next already exists"; exit 1
+          fi
+          echo "previous=$last" >> "$GITHUB_OUTPUT"
+          echo "next=$next" >> "$GITHUB_OUTPUT"
+          echo "Releasing $next (previous: $last)"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core
+          pip install -r requirements.txt -r tools/release/requirements.txt
+
+      - name: Pre-release checks
+        run: |
+          python tools/attack_map.py --check
+          python tools/check_playbook.py
+          mkdocs build --strict
+
+      - name: Build PDF and archive
+        env:
+          NOTES: ${{ inputs.notes }}
+        run: python tools/release/package.py --version "${{ steps.version.outputs.next }}" --notes "$NOTES"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT: ${{ steps.version.outputs.next }}
+          PREV: ${{ steps.version.outputs.previous }}
+        run: |
+          set -euo pipefail
+          args=(--title "Open Defense Playbook $NEXT" --notes-file dist/RELEASE_NOTES.md --generate-notes --target "$GITHUB_SHA")
+          if [ "$PREV" != "v0.0.0" ]; then args+=(--notes-start-tag "$PREV"); fi
+          gh release create "$NEXT" dist/*.pdf dist/*.zip dist/SHA256SUMS "${args[@]}"

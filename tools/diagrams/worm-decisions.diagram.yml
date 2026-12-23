@@ -1,0 +1,48 @@
+slug: worm-decisions
+title: Worm Infection play decisions
+subtitle: "Stop the spread path before cleanup · numbers are play steps"
+desc: >-
+  Decision flow for the Worm Infection play. Identify the port and protocol the worm spreads on and the
+  vulnerability or credential it uses (Identification 3 and 4), then add rules at the core firewall or switch
+  ACLs that stop traffic on that port between internal segments (Containment 1). Isolate each infected host
+  through the EDR, or disable its switch port or wireless access if it has no EDR (Containment 2 and 3). If the
+  worm spreads faster than you can isolate hosts, disconnect the affected segment (Containment 4). Do not stop
+  or reboot infected hosts, and capture memory and a packet capture from one or two of them (Containment 5 and
+  7). If the worm uses stolen credentials, disable those accounts (Containment 6). Install the patch or
+  workaround on hosts that are vulnerable but not infected, and disable the vulnerable service where the
+  business does not use it (long-term 2 and 3). Erase and reinstall infected hosts and patch each one before it
+  reconnects (Remediation 1 and 2), then reconnect in small groups and watch each for 24 hours (Recovery 1 and 2).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: Rapid spread across hosts, kind: terminal}
+  - {id: id, name: Find the spread port and what it exploits, sub: ["(Identification 3, 4) vulnerability", "or stolen credential"]}
+  - {id: rules, name: Stop the port between segments, sub: ["(Containment 1) core firewall", "or switch ACLs"], kind: focal}
+  - {id: edr, name: ["Host has", "EDR?"], kind: decision}
+  - {id: iso, name: Isolate through the EDR, sub: (Containment 2)}
+  - {id: port, name: Disable its switch port or Wi-Fi, sub: (Containment 3)}
+  - {id: fast, name: ["Spreading faster than", "you can isolate?"], kind: decision}
+  - {id: seg, name: Disconnect the affected segment, sub: (Containment 4), kind: finding}
+  - {id: keep, name: Keep infected hosts running, sub: ["(5, 7) capture memory and", "packets from one or two"]}
+  - {id: cred, name: ["Spreads with stolen", "credentials?"], kind: decision}
+  - {id: dis, name: Disable those accounts, sub: (Containment 6)}
+  - {id: patch, name: Patch hosts not yet infected, sub: ["(long-term 2, 3) disable the", "service where it is unused"]}
+  - {id: rebuild, name: Erase and reinstall infected hosts, sub: ["(Remediation 1, 2) patch each", "before it reconnects"]}
+  - {id: back, name: Reconnect in small groups, sub: ["(Recovery 1, 2) watch each group", "24 hours for the signature"], kind: allowed}
+edges:
+  - {from: start, to: id}
+  - {from: id, to: rules}
+  - {from: rules, to: edr}
+  - {from: edr, from_port: W, to: iso, label: "yes"}
+  - {from: edr, from_port: E, to: port, label: "no"}
+  - {from: iso, to: fast}
+  - {from: port, to: fast}
+  - {from: fast, from_port: E, to: seg, label: "yes"}
+  - {from: fast, from_port: S, to: keep, label: "no"}
+  - {from: seg, to: keep}
+  - {from: keep, to: cred}
+  - {from: cred, from_port: E, to: dis, label: "yes"}
+  - {from: cred, from_port: S, to: patch, label: "no"}
+  - {from: dis, to: patch}
+  - {from: patch, to: rebuild}
+  - {from: rebuild, to: back}

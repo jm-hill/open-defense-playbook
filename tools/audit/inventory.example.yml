@@ -1,0 +1,82 @@
+# Self-audit inventory. Copy to inventory.yml and fill in YOUR environment.
+# inventory.yml is gitignored, so your real layout stays local.
+#
+# This describes infrastructure you own and operate. The audit scripts only
+# ever touch what you declare here. They do not discover or probe anything
+# outside these ranges, and every check is read-only.
+#
+# The example below is a made-up layout with one /24 per VLAN. Change it.
+
+segments:
+  - name: Guest             # untrusted clients; must not reach other segments
+    vlan: 1
+    cidr: 10.0.1.0/24
+    gateway: 10.0.1.1
+    expected_services:
+      - {host: 10.0.1.50, port: 32400, name: Media server}
+    # Hosts here must not reach other segments. Test it from a host in this
+    # segment: netinventory.py --from Guest
+    isolated: true
+
+  - name: Management
+    vlan: 100
+    cidr: 10.0.100.0/24
+    gateway: 10.0.100.1
+    management: true          # management_ports may answer here (default: a segment named Management)
+    expected_services: []
+    # Hosts that are expected but run no declared service. A host listed here or
+    # under expected_services is not UNKNOWN; any other open probe port on it is a PORT finding.
+    expected_hosts:
+      - {host: 10.0.100.20, ports: [22, 8006]}   # example; a hypervisor node
+
+  - name: Overlay
+    vlan: 110
+    cidr: 10.0.110.0/24
+    gateway: 10.0.110.1
+    expected_services: []
+
+  - name: Storage
+    vlan: 120
+    cidr: 10.0.120.0/24
+    gateway: 10.0.120.1
+    expected_services:
+      - {host: 10.0.120.10, port: 2049, name: NFS}   # example; set to your NFS host
+
+  - name: Client/LAN
+    vlan: 130
+    cidr: 10.0.130.0/24
+    gateway: 10.0.130.1
+    expected_services:
+      # hostname: verify the TLS certificate for this name and warn before it expires
+      - {host: 10.0.130.100, port: 443, name: Reverse proxy (shared address), hostname: ""}
+      - {host: 10.0.130.100, port: 80,  name: Reverse proxy HTTP (shared address)}
+
+  - name: Test Lab
+    vlan: 140
+    cidr: 10.0.140.0/24
+    gateway: 10.0.140.1
+    expected_services: []
+
+# Ports probed on every live host to flag unexpected exposure.
+# Keep this short: it is a reconciliation sweep, not a full port scan.
+probe_ports: [22, 80, 443, 445, 2049, 3389, 5432, 8006, 9000]
+
+# Management-plane ports that should never answer outside the Management segment.
+# A hit on one of these from any other segment is a finding.
+management_ports:
+  22: SSH
+  8006: Proxmox
+  2375: Docker API (plaintext)
+  2376: Docker API (TLS)
+
+# Shared storage mount checked by healthcheck.py (omit to skip).
+storage_mount: /mnt/shared
+
+# Days before certificate expiry that healthcheck.py starts to warn.
+cert_warn_days: 21
+
+# DNS checks (healthcheck.py). Your lab resolvers and a name only they should answer.
+dns:
+  resolvers: [10.0.1.53]      # set to your internal resolver IPs
+  internal_name: ""           # e.g. an internal-only A record; leave blank to skip
+  public_resolver: 1.1.1.1    # used to confirm the internal name does NOT resolve publicly

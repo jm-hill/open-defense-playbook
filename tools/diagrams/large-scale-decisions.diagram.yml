@@ -1,0 +1,41 @@
+slug: large-scale-decisions
+title: "Large-Scale Compromise play decisions"
+subtitle: "Scope quietly, then evict all at once · numbers are play steps"
+desc: >-
+  Decision flow for the Large-Scale Compromise play. Prepare out-of-band communication and name an incident
+  commander (Identification 1 and 2). Make sure the backups are undamaged and isolated, and disconnect them if
+  you are not sure (Identification 3 and 4). Scope quietly: capture memory and disk from a sample of hosts,
+  build one timeline, and identify every account, persistence method, and access path the attacker used, and
+  any data that left, without actions the attacker can see (Identification 5 to 11). If active harm forces it
+  before scoping is complete, disconnect the internet or affected segments and disable the accounts in use
+  (short-term 1 and 2). Otherwise plan one coordinated eviction with a fixed start time and written tasks;
+  at that time stop traffic to every known C2 and access path, disable the attacker's accounts, reset krbtgt
+  twice, reset all privileged and service passwords, revoke cloud sessions and tokens, undo federation and
+  OAuth changes, remove all persistence at once, and isolate hosts that cannot be cleaned (eviction 1 to 10).
+  Monitor for 72 hours for the attacker's reaction (eviction 11). Then reinstall every host where the attacker
+  had administrator rights, replace the domain controllers after long domain administrator access, close the
+  access paths, and deploy tiered administration and phishing-resistant MFA (Remediation 1 to 5).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: "Attacker active on many hosts or the domain", kind: terminal}
+  - {id: oob, name: "Out-of-band channel and an incident commander", sub: "(Identification 1, 2)"}
+  - {id: bk, name: "Protect the backups", sub: ["(3, 4) disconnect them if you are", "not sure they are isolated"], kind: allowed}
+  - {id: scope, name: "Scope quietly", sub: ["(5 to 11) timeline, accounts, persistence,", "access paths, data theft; nothing visible"], kind: focal}
+  - {id: harm, name: ["Active harm before", "scoping is done?"], kind: decision}
+  - {id: early, name: "Disconnect and disable now", sub: ["(short-term 1, 2) internet or segments;", "accounts the attacker uses"], kind: finding}
+  - {id: plan, name: "Plan one eviction", sub: ["(eviction 1, 2) fixed start time,", "written task lists"]}
+  - {id: evict, name: "Evict everything at the start time", sub: ["(3 to 10) C2 and access paths, accounts, krbtgt twice,", "privileged and service passwords, cloud tokens,", "federation and OAuth, all persistence at once"], kind: finding}
+  - {id: watch, name: "Watch 72 hours for a reaction", sub: "(eviction 11)"}
+  - {id: rem, name: "Reinstall and close the paths", sub: ["(Remediation 1 to 5) new DCs after long domain", "admin access; tiering; phishing-resistant MFA"], kind: allowed}
+edges:
+  - {from: start, to: oob}
+  - {from: oob, to: bk}
+  - {from: bk, to: scope}
+  - {from: scope, to: harm}
+  - {from: harm, from_port: E, to: early, label: "yes"}
+  - {from: harm, from_port: S, to: plan, label: "no"}
+  - {from: early, to: plan, label: "finish scoping"}
+  - {from: plan, to: evict}
+  - {from: evict, to: watch}
+  - {from: watch, to: rem}

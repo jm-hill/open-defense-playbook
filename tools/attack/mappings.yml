@@ -1,0 +1,328 @@
+# ATT&CK technique mappings for each incident playbook.
+# Edit this file, then run: python tools/attack_map.py --refresh   (validates IDs against MITRE's STIX data)
+#                      or:  python tools/attack_map.py             (re-renders from the committed cache)
+# Each entry: id (Enterprise "T####[.###]" or Mobile, with domain: mobile), watch = the detection signal in this play.
+
+endpoint-host/windows-intrusion.md:
+  - {id: T1133, watch: "VPN or RDP logins from new sources (4624 type 10)"}
+  - {id: T1078.002, watch: "Domain account logons at unusual hosts or hours"}
+  - {id: T1110.003, watch: "4625 bursts across many accounts"}
+  - {id: T1059.001, watch: "PowerShell script block logging (4104), encoded commands"}
+  - {id: T1003.001, watch: "Sysmon 10 access to LSASS memory"}
+  - {id: T1021.001, watch: "RDP between internal hosts"}
+  - {id: T1053.005, watch: "Scheduled task created (4698)"}
+  - {id: T1543.003, watch: "New service installed (7045)"}
+  - {id: T1136.002, watch: "Domain account created (4720) and added to groups (4728/4732)"}
+  - {id: T1685.005, watch: "Security log cleared (1102)"}
+  - {id: T1564.004, watch: "Named streams on files in user or temp folders (Sysmon 15)"}
+
+endpoint-host/windows-malware-detection.md:
+  - {id: T1204.002, watch: "Office, browser, or archive tool spawning a child process"}
+  - {id: T1566.001, watch: "Attachment as the delivery source"}
+  - {id: T1059.001, watch: "Encoded PowerShell or download cradles (4104)"}
+  - {id: T1218.005, watch: "mshta.exe started by a user-facing process"}
+  - {id: T1218.011, watch: "rundll32.exe with unusual DLL paths"}
+  - {id: T1547.001, watch: "Run key changes (Sysmon 13)"}
+  - {id: T1555.003, watch: "Infostealer access to browser credential stores"}
+  - {id: T1071.001, watch: "Outbound HTTP(S) from an unusual process (Sysmon 3)"}
+  - {id: T1496.001, watch: "Sustained CPU use with mining pool connections"}
+
+endpoint-host/unix-linux-intrusion.md:
+  - {id: T1110.001, watch: "SSH failures followed by success"}
+  - {id: T1190, watch: "Web server user starting a shell"}
+  - {id: T1059.004, watch: "Shells spawned by service accounts"}
+  - {id: T1098.004, watch: "Changes to authorized_keys"}
+  - {id: T1053.003, watch: "New cron entries"}
+  - {id: T1543.002, watch: "New systemd units or timers"}
+  - {id: T1574.006, watch: "Writes to /etc/ld.so.preload"}
+  - {id: T1014, watch: "System binaries that fail package verification"}
+  - {id: T1611, watch: "Privileged containers or Docker socket mounts"}
+  - {id: T1496.001, watch: "Processes in /tmp or /dev/shm with high CPU"}
+
+network/ddos-attack.md:
+  - {id: T1498.001, watch: "WAN link saturation"}
+  - {id: T1498.002, watch: "Floods of DNS, NTP, or memcached responses"}
+  - {id: T1499.002, watch: "Connection tables near their limit (SYN floods)"}
+  - {id: T1499.003, watch: "Request spikes to one expensive URL"}
+
+network/malicious-network-behavior.md:
+  - {id: T1071.001, watch: "Beaconing over HTTP(S) at fixed intervals"}
+  - {id: T1071.004, watch: "High TXT query volume, long random subdomains"}
+  - {id: T1572, watch: "Tunneled traffic inside DNS or HTTPS"}
+  - {id: T1568.002, watch: "Queries to many newly registered or random domains"}
+  - {id: T1571, watch: "Known protocols on unusual ports"}
+  - {id: T1046, watch: "Internal host scanning other internal hosts"}
+  - {id: T1048, watch: "Large outbound transfers on non-web protocols"}
+
+network/large-scale-compromise.md:
+  - {id: T1078.002, watch: "Same domain account active on many hosts"}
+  - {id: T1003.006, watch: "Replication requests from non-DC hosts"}
+  - {id: T1558.003, watch: "RC4 service tickets for many services from one account (4769, 0x17)"}
+  - {id: T1558.004, watch: "Ticket requests without preauthentication (4768, type 0)"}
+  - {id: T1649, watch: "Certificates from templates that let the requester write the subject (4887)"}
+  - {id: T1484.001, watch: "GPO changes outside change control"}
+  - {id: T1098, watch: "Privileged group membership changes"}
+  - {id: T1556.007, watch: "Changes to federation or hybrid identity settings"}
+  - {id: T1685, watch: "EDR agents disabled on many hosts"}
+  - {id: T1219.002, watch: "RMM or remote desktop tools pushing unscheduled scripts"}
+  - {id: T1021.002, watch: "Admin share access across many hosts"}
+  - {id: T1567.002, watch: "Bulk uploads to cloud storage"}
+
+network/worm-infection.md:
+  - {id: T1210, watch: "Exploit signatures on SMB, RDP, or SSH between internal hosts"}
+  - {id: T1021.002, watch: "Same binary written to many admin shares"}
+  - {id: T1570, watch: "Identical file transfers host to host"}
+  - {id: T1046, watch: "One host connecting to many internal addresses on one port"}
+  - {id: T1110.001, watch: "Internal failed-login storms"}
+
+web-data-integrity/website-defacement.md:
+  - {id: T1491.002, watch: "Content monitor or FIM change on the web root"}
+  - {id: T1190, watch: "Exploit attempts against the CMS or plugins"}
+  - {id: T1505.003, watch: "New script files in upload directories"}
+  - {id: T1078, watch: "New or unusual CMS admin logins"}
+  - {id: T1195.002, watch: "Changed third-party script or CSP violations"}
+
+web-data-integrity/web-application-compromise.md:
+  - {id: T1595.002, watch: "Scanner user agents and bursts of 404 and 500 responses before the attack"}
+  - {id: T1190, watch: "Injection or deserialization requests that the application accepted"}
+  - {id: T1505.003, watch: "New script files in the web root or upload directories"}
+  - {id: T1059.004, watch: "Web server process starting a shell"}
+  - {id: T1552.005, watch: "Application server requests to 169.254.169.254"}
+  - {id: T1552.001, watch: "Reads of configuration files that hold database or API secrets"}
+  - {id: T1078.004, watch: "Instance credentials used from outside the cloud provider"}
+  - {id: T1530, watch: "Storage reads with the application's credentials outside its usual pattern"}
+
+web-data-integrity/information-leakage.md:
+  - {id: T1530, watch: "Storage bucket made public or read by unknown clients"}
+  - {id: T1213, watch: "Bulk reads from SharePoint, wikis, or repositories"}
+  - {id: T1552.001, watch: "Secret-scanning alerts on committed credentials"}
+  - {id: T1567.002, watch: "DLP alerts on uploads to personal cloud storage"}
+  - {id: T1048, watch: "Large outbound transfers to unknown destinations"}
+
+web-data-integrity/trademark-infringement.md:
+  - {id: T1583.001, watch: "Look-alike domain registrations and certificates"}
+  - {id: T1585, watch: "Impersonation accounts on social platforms"}
+  - {id: T1684.001, watch: "Use of the brand name or logo by an unknown party"}
+  - {id: T1608.005, watch: "Look-alike pages staged for phishing"}
+
+social-engineering-email/social-engineering.md:
+  - {id: T1566.004, watch: "Reported calls pretending to be IT support"}
+  - {id: T1598.004, watch: "Calls fishing for internal details"}
+  - {id: T1684.001, watch: "Executive or help desk impersonation, including voice clones"}
+  - {id: T1683.002, watch: "Deepfake audio or video in a request"}
+  - {id: T1621, watch: "MFA prompts approved during a call"}
+  - {id: T1219.002, watch: "Remote access tool installed during or after a call"}
+  - {id: T1200, watch: "Unknown devices on the network after a physical visit"}
+
+social-engineering-email/employee-collaborator-phishing.md:
+  - {id: T1566.001, watch: "Attachment lures (ISO, ZIP, HTML, LNK)"}
+  - {id: T1566.002, watch: "Clicked links to new or look-alike domains"}
+  - {id: T1557, watch: "Sign-in from the phishing kit's proxy right after a click"}
+  - {id: T1539, watch: "Session reuse from a new IP address without a new login"}
+  - {id: T1528, watch: "OAuth consent to an unknown application"}
+  - {id: T1098.005, watch: "New MFA method or device registered after a click"}
+  - {id: T1534, watch: "Phishing sent from a compromised internal mailbox"}
+
+social-engineering-email/customer-phishing.md:
+  - {id: T1583.001, watch: "Look-alike domains in certificate transparency"}
+  - {id: T1684.002, watch: "DMARC reports of mail spoofing the domain"}
+  - {id: T1566.002, watch: "Customer reports of phishing links"}
+  - {id: T1110.004, watch: "Many customer logins from one source"}
+  - {id: T1583.008, watch: "Search ads impersonating the brand"}
+
+social-engineering-email/business-email-compromise-bec.md:
+  - {id: T1078.004, watch: "Mailbox sign-ins from new countries or hosting providers"}
+  - {id: T1114.003, watch: "New external forwarding rules"}
+  - {id: T1564.008, watch: "Rules that move or delete vendor or invoice mail"}
+  - {id: T1528, watch: "New OAuth grants on the mailbox"}
+  - {id: T1684.001, watch: "Requests from a look-alike domain or Reply-To mismatch"}
+  - {id: T1657, watch: "Bank detail changes and unexpected wire requests"}
+
+social-engineering-email/scam.md:
+  - {id: T1684.001, watch: "Messages using the organization's or a manager's name"}
+  - {id: T1585, watch: "Fake job-board, social, or support accounts"}
+  - {id: T1583.001, watch: "Domains used in the scam"}
+  - {id: T1657, watch: "Requests for gift cards, wires, or crypto payments"}
+
+ransomware-extortion/ransomware.md:
+  - {id: T1133, watch: "VPN or RDP access without MFA as the entry point"}
+  - {id: T1219.002, watch: "Remote desktop tools on servers"}
+  - {id: T1003.001, watch: "LSASS access before encryption"}
+  - {id: T1021.002, watch: "Admin share access across many hosts"}
+  - {id: T1685, watch: "Security tools stopped or uninstalled"}
+  - {id: T1567.002, watch: "rclone or MEGA uploads before encryption"}
+  - {id: T1490, watch: "vssadmin, wbadmin, or bcdedit recovery commands"}
+  - {id: T1486, watch: "Mass file modification and ransom notes"}
+
+ransomware-extortion/blackmail-extortion.md:
+  - {id: T1657, watch: "Payment demands"}
+  - {id: T1567.002, watch: "Earlier uploads that match the claimed data"}
+  - {id: T1530, watch: "Storage reads that match the sample's source"}
+  - {id: T1498.001, watch: "A short demonstration flood before a DDoS demand"}
+
+mobile-insider-third-party/smartphone-malware.md:
+  - {id: T1476, domain: mobile, watch: "Apps from outside the official stores"}
+  - {id: T1453, domain: mobile, watch: "Apps requesting accessibility permissions"}
+  - {id: T1417.002, domain: mobile, watch: "Overlay screens over banking or login apps"}
+  - {id: T1430, domain: mobile, watch: "Stalkerware location reporting"}
+  - {id: T1626.001, domain: mobile, watch: "Unknown device administrator or MDM profile"}
+  - {id: T1658, domain: mobile, watch: "Apple threat notification (zero-click spyware)"}
+  - {id: T1630.003, domain: mobile, watch: "Jailbreak or root detection failures"}
+
+mobile-insider-third-party/insider-abuse.md:
+  - {id: T1078, watch: "Access outside the user's normal pattern"}
+  - {id: T1213, watch: "Bulk exports from CRM, HR, or finance systems"}
+  - {id: T1567.002, watch: "Uploads to personal cloud storage"}
+  - {id: T1052.001, watch: "USB mass storage use"}
+  - {id: T1685, watch: "Administrator changes to logging or security tools"}
+  - {id: T1485, watch: "Mass deletion or sabotage"}
+
+mobile-insider-third-party/third-party-compromise.md:
+  - {id: T1199, watch: "Vendor accounts outside their agreed hours or systems"}
+  - {id: T1195.002, watch: "Vendor software or updater spawning unusual processes"}
+  - {id: T1219.002, watch: "Vendor RMM tools running unrequested commands"}
+  - {id: T1078, watch: "Shared vendor credentials used from new locations"}
+
+mobile-insider-third-party/red-team-detection.md:
+  - {id: T1087.002, watch: "BloodHound or LDAP enumeration of domain accounts"}
+  - {id: T1482, watch: "Domain trust enumeration"}
+  - {id: T1558.003, watch: "Kerberoasting (many 4769 requests with RC4)"}
+  - {id: T1047, watch: "Remote WMI execution (Impacket wmiexec)"}
+  - {id: T1569.002, watch: "Remote service execution (PsExec style)"}
+  - {id: T1105, watch: "Offensive tooling downloaded to hosts"}
+
+vulnerability-management/critical-vulnerability-prioritization-cti-driven.md:
+  - {id: T1190, watch: "Exploitation of internet-facing applications in KEV"}
+  - {id: T1133, watch: "Exploitation of VPN and remote access gateways"}
+  - {id: T1210, watch: "Exploitation of internal services"}
+  - {id: T1068, watch: "Local privilege escalation flaws"}
+  - {id: T1595, watch: "Scanning for the vulnerable product after disclosure"}
+
+identity-access/identity-provider-compromise.md:
+  - {id: T1110.003, watch: "Failed sign-ins across many accounts from one source at a regular interval"}
+  - {id: T1110.004, watch: "Many accounts tried once each with breached username and password pairs"}
+  - {id: T1078.004, watch: "Correct password from an unknown source (success, or MFA interrupt 50074/50076/50079)"}
+  - {id: T1621, watch: "Many push prompts for one user, then an approval"}
+  - {id: T1566.002, watch: "Device code sign-ins after a message with a code or link"}
+  - {id: T1528, watch: "New consent grants with mail, file, or directory permissions"}
+  - {id: T1556.006, watch: "New MFA method on an account right after a suspicious sign-in"}
+  - {id: T1484.002, watch: "Federation settings changed or a new identity provider added"}
+  - {id: T1098.003, watch: "New administrator role assignments without a change ticket"}
+  - {id: T1098.001, watch: "New credentials on an application or service principal"}
+
+# Physical and environmental events have no adversary, so no techniques apply.
+physical-environmental/facility-environmental.md: []
+
+identity-access/session-token-theft.md:
+  - {id: T1555.003, watch: "Infostealer access to browser cookie and credential stores"}
+  - {id: T1539, watch: "Anomalous token or stolen session cookie alerts"}
+  - {id: T1557, watch: "Attacker in the Middle detection after a sign-in through a proxy"}
+  - {id: T1550.004, watch: "One session ID used from two sources or user agents"}
+  - {id: T1528, watch: "New consent grants with no interactive sign-in"}
+  - {id: T1078.004, watch: "Activity in a session from a source the sign-in log never showed"}
+
+mobile-insider-third-party/lost-stolen-device.md:
+  - {id: T1005, watch: "Local files on a device that left the organization's control"}
+  - {id: T1552.001, watch: "Saved passwords and keys in files on the device"}
+  - {id: T1078.004, watch: "Sign-ins with the lost device's ID or saved passwords"}
+  - {id: T1461, domain: mobile, watch: "Lost phone used before the remote lock reaches it"}
+
+cloud-infrastructure/cloud-account-storage-exposure.md:
+  - {id: T1552.001, watch: "Access keys in public repositories, images, or logs"}
+  - {id: T1078.004, watch: "API calls from an access key at a new source or user agent"}
+  - {id: T1580, watch: "Describe and list calls across regions from a new source"}
+  - {id: T1530, watch: "S3 object reads from outside the organization"}
+  - {id: T1537, watch: "Snapshots or objects copied to an outside account"}
+  - {id: T1098.001, watch: "New access keys or role trust policies by the exposed identity"}
+  - {id: T1496.001, watch: "CryptoCurrency findings and new compute in unused regions"}
+  - {id: T1685.002, watch: "CloudTrail stopped or narrowed, GuardDuty detector deleted or findings auto-archived"}
+
+cloud-infrastructure/domain-dns-hijack.md:
+  - {id: T1584.002, watch: "Name server or record changes with no change ticket"}
+  - {id: T1584.001, watch: "Registrar account sign-ins, contact changes, or transfer requests"}
+  - {id: T1583.001, watch: "An expired organization domain registered by someone else"}
+  - {id: T1588.004, watch: "Certificate Transparency entries for your domain from an unused CA"}
+  - {id: T1557, watch: "Users reach the correct domain name on an attacker server"}
+
+mobile-insider-third-party/malicious-software-update.md:
+  - {id: T1195.001, watch: "Package versions in lockfiles that match a malicious-package advisory"}
+  - {id: T1195.002, watch: "A signed vendor update followed by new child processes or connections"}
+  - {id: T1072, watch: "The update channel pushing the same new binary to many systems"}
+  - {id: T1552.001, watch: "Build steps reading secrets and environment variables they do not use"}
+  - {id: T1554, watch: "Trusted binaries whose hash differs from the vendor's published release"}
+
+web-data-integrity/genai-tool-incident.md:
+  - {id: T1698, watch: "Hidden instructions in content the assistant reads"}
+  - {id: T1699, watch: "Prompts that tell the assistant to ignore its instructions"}
+  - {id: T1700, watch: "Agent tool calls that send data out with no user request"}
+  - {id: T1567, watch: "Uploads of sensitive data to AI service domains"}
+
+cloud-infrastructure/certificate-authority-compromise-expiry.md:
+  - {id: T1552.004, watch: "Access to the CA or signing private key outside maintenance"}
+  - {id: T1649, watch: "Certificates in the CA log with no request record"}
+  - {id: T1587.003, watch: "Client authentication or code-signing certificates issued unexpectedly"}
+  - {id: T1553.004, watch: "A new trusted root on endpoints with no change ticket"}
+  - {id: T1553.002, watch: "Malware signed with the organization's code-signing certificate"}
+
+network/edge-device-compromise.md:
+  - {id: T1190, watch: "Vendor advisory or KEV entry for the device's model and version"}
+  - {id: T1133, watch: "VPN sessions from two places at once or with no MFA event"}
+  - {id: T1505.003, watch: "Files on the device that the vendor image does not contain"}
+  - {id: T1556.004, watch: "Changed authentication settings in the device configuration"}
+  - {id: T1059.008, watch: "Device CLI commands outside a change window"}
+  - {id: T1078.002, watch: "Directory sign-ins by the bind account from a new address"}
+  - {id: T1070, watch: "Gaps in log forwarding or logs that restart"}
+
+ransomware-extortion/backup-hypervisor-compromise.md:
+  - {id: T1078.003, watch: "New users, API tokens, or role changes on hypervisors and backup servers"}
+  - {id: T1021.004, watch: "SSH or ESXi Shell turned on outside maintenance"}
+  - {id: T1059.012, watch: "Hypervisor CLI commands that stop or change many guests"}
+  - {id: T1675, watch: "ESXi administration commands run through guest tools"}
+  - {id: T1490, watch: "Backup jobs disabled, retention shortened, or snapshots deleted"}
+  - {id: T1489, watch: "Many guests stopped within a few minutes"}
+  - {id: T1486, watch: "New file extensions next to virtual disk files"}
+
+ransomware-extortion/destructive-wiper-attack.md:
+  - {id: T1484.001, watch: "New Group Policy objects that run an unknown program"}
+  - {id: T1072, watch: "Deployment jobs that reach many hosts at once"}
+  - {id: T1485, watch: "Files overwritten with random data or a fixed pattern"}
+  - {id: T1561.002, watch: "Raw writes to the boot record or partition table"}
+  - {id: T1490, watch: "Shadow copies and backups deleted before the destruction"}
+  - {id: T1529, watch: "Forced reboots across many hosts"}
+  - {id: T1495, watch: "Firmware changes on affected hosts"}
+
+mobile-insider-third-party/source-code-pipeline-compromise.md:
+  - {id: T1552.001, watch: "Secret scanning alerts for committed secrets"}
+  - {id: T1213.003, watch: "Clones or archive downloads of many repositories by one account"}
+  - {id: T1677, watch: "Workflow or pipeline changes that skipped review"}
+  - {id: T1195.001, watch: "Advisories for third-party actions, plugins, or build tools in use"}
+  - {id: T1528, watch: "New personal access tokens or deploy keys"}
+  - {id: T1195.002, watch: "Release artifacts that differ from a clean rebuild"}
+
+identity-access/customer-account-takeover.md:
+  - {id: T1110.004, watch: "Failed sign-ins across many accounts and source addresses"}
+  - {id: T1078, watch: "Successful sign-ins from new devices in a burst"}
+  - {id: T1098, watch: "Contact detail or payment method changes after a new-device sign-in"}
+  - {id: T1657, watch: "Orders, redemptions, or chargebacks the customer did not make"}
+
+endpoint-host/resource-hijacking.md:
+  - {id: T1496.001, watch: "Sustained CPU or GPU use with mining pool connections"}
+  - {id: T1496.002, watch: "Proxyware with steady outbound bandwidth"}
+  - {id: T1496.003, watch: "SMS cost spikes to unusual country codes"}
+  - {id: T1496.004, watch: "Cloud instances or quotas nobody requested"}
+  - {id: T1610, watch: "Containers or pods that no deployment created"}
+  - {id: T1053.003, watch: "New cron entries that start a miner"}
+
+endpoint-host/iot-embedded-device-compromise.md:
+  - {id: T1078.001, watch: "Sign-ins with vendor default accounts"}
+  - {id: T1190, watch: "Exploit traffic to device web interfaces"}
+  - {id: T1059.004, watch: "Shell commands on a device over Telnet or SSH"}
+  - {id: T1046, watch: "Scanning traffic from a device address"}
+  - {id: T1090, watch: "Outbound connections that relay traffic for outside hosts"}
+  - {id: T1498, watch: "Outbound traffic floods and ISP abuse reports"}
+
+network/rogue-wireless-access-point.md:
+  - {id: T1200, watch: "Unknown access point MAC addresses on switch ports"}
+  - {id: T1557.004, watch: "Approved network names broadcast from unapproved BSSIDs"}
+  - {id: T1669, watch: "Wireless clients that reach internal hosts through an unmanaged device"}
+  - {id: T1040, watch: "Clients that connected to a look-alike access point"}

@@ -1,0 +1,25 @@
+slug: ransomware-recovery-decisions
+title: "Ransomware play decisions, part 2: data and recovery"
+subtitle: "Branch points from Escalation, Remediation, and Recovery · numbers are play steps"
+desc: >-
+  Data and recovery decision flow for the Ransomware play, after containment (part 1). If data was stolen,
+  the notification clocks in the regulator notification template start, and Legal decides on notice. If a
+  working decryptor exists for the ransomware family, use it only on copies (Remediation 5); in every case,
+  restore from a backup made before the earliest attacker activity (Recovery 2).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: "Spread stopped (part 1)", kind: terminal}
+  - {id: data, name: ["Data stolen?"], kind: decision}
+  - {id: notify, name: Notification clocks start, sub: ["Legal; regulator notification", "template (Escalation)"], kind: finding}
+  - {id: dec, name: ["Working decryptor", "for the family?"], kind: decision}
+  - {id: copies, name: Decrypt copies only, sub: ["(Remediation 5) tool from No More", "Ransom or a known vendor"]}
+  - {id: restore, name: Restore from before the earliest attacker activity, sub: "(Recovery 2) not only before the encryption", kind: focal}
+edges:
+  - {from: start, to: data}
+  - {from: data, from_port: E, to: notify, label: "yes"}
+  - {from: data, from_port: S, to: dec, label: "no"}
+  - {from: notify, to: dec}
+  - {from: dec, from_port: W, to: copies, label: "yes"}
+  - {from: dec, from_port: S, to: restore, label: "no"}
+  - {from: copies, to: restore}

@@ -1,0 +1,53 @@
+# Git treats "#" as a comment only at the start of a line, so comments stay on their own lines.
+
+# --- Build output ---
+# tools/build_playbook.py output (combined MD / DOCX / PDF)
+build/
+# mkdocs build output
+site/
+# tools/release/package.py output
+dist/
+# mkdocs-material plugin cache
+.cache/
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Editors and OS ---
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Office and LibreOffice lock files ---
+~$*
+.~lock.*#
+
+# --- Secrets and local environment ---
+.env
+.env.*
+*.pem
+*.key
+*.kdbx
+
+# --- ATT&CK: full STIX downloads stay local ---
+# tools/attack/techniques.json is the small committed cache and must stay tracked.
+tools/attack/*-attack.json
+tools/attack/stix/
+
+# --- Self-audit toolkit: filled-in copies with your real environment stay local ---
+tools/audit/inventory.yml
+tools/audit/baseline.yml
+tools/audit/windows/baseline.json
+tools/audit/reports/
+tools/audit/*.report.json
+tools/diagrams/node_modules/

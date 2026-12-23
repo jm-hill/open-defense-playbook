@@ -1,0 +1,38 @@
+slug: customer-ato-decisions
+title: "Customer Account Takeover play decisions"
+subtitle: "Slow the attack, then protect the accounts that fell · numbers are play steps"
+desc: >-
+  Decision flow for the Customer Account Takeover play. Export the sign-in logs and find the attack start from
+  the failed sign-in rate (Identification 1 and 2). While the attack continues, add a challenge for suspect
+  traffic, rate limits per account and device fingerprint, and temporary WAF rules (Containment 1 to 3). List
+  the accounts with a successful sign-in from attack sources and what changed in them (Identification 3 and 4).
+  For each, lock it and require a password reset, revoke its sessions, undo the attacker's contact and payment
+  changes, and hold its orders, refunds, and redemptions until the customer confirms (Containment 4 to 7). Find
+  which customer data a signed-in account can reach, including data shared from other customers (Identification
+  5). Compare the successful usernames with breach data: a match supports credential stuffing, while many
+  successes with no match suggest a leak from your own systems, which follows the Information Leakage play
+  (Identification 6). Then add breached-password checks, the same response for unknown users and wrong
+  passwords, growing delays, step-up checks before sensitive changes, and MFA or passkeys (Remediation 1 to 4,
+  long-term 1).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: "Failed sign-in spike or customer reports", kind: terminal}
+  - {id: logs, name: "Find the attack start", sub: ["(Identification 1, 2) sign-in logs;", "failed sign-in rate"]}
+  - {id: slow, name: "Slow the attack", sub: ["(Containment 1 to 3) challenge, rate limits per", "account and fingerprint, temporary WAF rules"], kind: focal}
+  - {id: hit, name: "List accounts that fell", sub: ["(Identification 3, 4) successful sign-ins", "from attack sources; what changed"]}
+  - {id: lock, name: "Lock, reset, revoke, undo, hold", sub: ["(Containment 4 to 7) contact and payment changes", "undone; orders held until the customer confirms"], kind: finding}
+  - {id: reach, name: "What can a signed-in account see?", sub: ["(Identification 5) including data", "shared from other customers"]}
+  - {id: match, name: ["Usernames match", "breach data?"], kind: decision}
+  - {id: leak, name: "Possible leak from your systems", sub: "Information Leakage play", kind: finding}
+  - {id: rem, name: "Make reused passwords fail", sub: ["(Remediation 1 to 4) breached-password check, same", "error for unknown users, step-up; MFA or passkeys"], kind: allowed}
+edges:
+  - {from: start, to: logs}
+  - {from: logs, to: slow}
+  - {from: slow, to: hit}
+  - {from: hit, to: lock}
+  - {from: lock, to: reach}
+  - {from: reach, to: match, label: "(6)"}
+  - {from: match, from_port: E, to: leak, label: "no: many successes"}
+  - {from: match, from_port: S, to: rem, label: "yes: stuffing"}
+  - {from: leak, to: rem}

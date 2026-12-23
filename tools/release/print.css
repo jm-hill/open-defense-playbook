@@ -1,0 +1,95 @@
+/* Print stylesheet for the PDF release (pandoc -> HTML -> WeasyPrint). */
+/* IBM Plex (SIL Open Font License, fonts/OFL.txt). */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-style: normal; src: url("fonts/IBMPlexSans-Regular.woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-style: italic; src: url("fonts/IBMPlexSans-Italic.woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600 700; font-style: normal; src: url("fonts/IBMPlexSans-SemiBold.woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600 700; font-style: italic; src: url("fonts/IBMPlexSans-SemiBoldItalic.woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; src: url("fonts/IBMPlexMono-Regular.woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500 700; src: url("fonts/IBMPlexMono-Medium.woff2"); }
+
+@page {
+  size: Letter;
+  margin: 0.8in 0.75in 0.9in 0.75in;
+  @bottom-left  { content: string(doc-title); font-size: 8pt; color: #5b6b7a; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #5b6b7a; }
+}
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+
+html { hyphens: manual; font-family: "IBM Plex Sans", "DejaVu Sans", "Liberation Sans", Arial, sans-serif; font-size: 10pt; line-height: 1.4; color: #1f2d3d; }
+/* Cover page: the pandoc title block, full bleed. */
+@page cover {
+  margin: 0;
+  background-color: #0E1A24;
+  background-image: radial-gradient(circle, #1C2E40 1.1pt, transparent 1.3pt);
+  background-size: 0.25in 0.25in;
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+header#title-block-header {
+  page: cover; page-break-after: always; position: relative;
+  width: 8.5in; height: 11in; box-sizing: border-box; padding: 0.75in;
+  color: #EEF2F5;
+  background-image: url("cover-mark.svg"), url("cover-play.svg");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 0.75in 0.75in, right 0.25in bottom 2.2in;
+  background-size: 0.58in 0.58in, 5.4in auto;
+}
+header#title-block-header::before {
+  content: "OPEN DEFENSE PLAYBOOK"; position: absolute; top: 0.95in; left: 1.5in;
+  font-family: "IBM Plex Mono", monospace; font-size: 9.5pt; letter-spacing: 0.16em; color: #9AAAB8;
+}
+header#title-block-header::after {
+  content: "Principles \00B7  Detection \00B7  Incident playbooks \00B7  Policy and metrics \00B7  Investigations reference \00B7  Appendices";
+  position: absolute; left: 0.75in; right: 0.75in; bottom: 1.45in;
+  font-family: "IBM Plex Mono", monospace; font-size: 9.5pt; line-height: 1.6; color: #C4CFD8;
+}
+header#title-block-header h1.title {
+  string-set: doc-title content(); page-break-before: avoid; border: none; padding: 0;
+  margin: 1.85in 0 0.3in; width: 5.8in;
+  font-size: 62pt; font-weight: 600; line-height: 1.0; letter-spacing: -0.02em; color: #EEF2F5;
+}
+header#title-block-header .subtitle { width: 5.4in; margin: 0; font-size: 16pt; line-height: 1.4; color: #9AAAB8; }
+header#title-block-header .subtitle::before {
+  content: ""; display: block; width: 0.75in; height: 4.5pt; border-radius: 2.25pt;
+  background: #F2A93B; margin-bottom: 0.3in;
+}
+header#title-block-header .author, header#title-block-header .date {
+  position: absolute; bottom: 0.75in; margin: 0; padding-top: 14pt;
+}
+header#title-block-header .author {
+  left: 0.75in; right: 0.75in; border-top: 0.75pt solid #2A4259;
+  font-size: 13pt; font-weight: 600;
+}
+header#title-block-header .date {
+  right: 0.75in; font-family: "IBM Plex Mono", monospace; font-size: 9.5pt; color: #9AAAB8; padding-top: 17pt;
+}
+
+nav#TOC { page-break-after: always; }
+nav#TOC::before { content: "Contents"; display: block; font-size: 18pt; font-weight: bold; margin-bottom: 0.15in; }
+nav#TOC ul { list-style: none; padding-left: 1.1em; margin: 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC a { color: #1f2d3d; text-decoration: none; }
+nav#TOC a::after { content: leader('.') target-counter(attr(href), page); }
+
+h1 { font-size: 18pt; page-break-before: always; color: #16263A; border-bottom: 1.5pt solid #c9d2db; padding-bottom: 4pt; }
+h2 { font-size: 13.5pt; color: #16263A; margin-top: 16pt; }
+h3 { font-size: 11.5pt; margin-top: 12pt; }
+h4, h5, h6 { font-size: 10.5pt; }
+h1, h2, h3, h4 { page-break-after: avoid; }
+
+a { color: #1F5A8A; text-decoration: none; }
+p, li { orphans: 3; widows: 3; }
+
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 8.5pt; page-break-inside: auto; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th, td { border: 0.5pt solid #c9d2db; padding: 3pt 5pt; vertical-align: top; text-align: left; overflow-wrap: break-word; hyphens: auto; }
+th { background: #e8eef6; }
+
+code { font-family: "IBM Plex Mono", "DejaVu Sans Mono", monospace; font-size: 8.5pt; background: #f3f5f8; padding: 0 2pt; overflow-wrap: anywhere; }
+pre { background: #f3f5f8; border: 0.5pt solid #c9d2db; padding: 6pt; font-size: 8pt; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+blockquote { border-left: 3pt solid #c98a2b; margin-left: 0; padding-left: 8pt; color: #33475b; }
+/* max-height keeps a tall figure on one page (content area is 9.3in); the aspect ratio holds */
+img { max-width: 100%; max-height: 8.6in; height: auto; page-break-inside: avoid; }
+figure { margin: 8pt 0; page-break-inside: avoid; }
+figcaption { display: none; }

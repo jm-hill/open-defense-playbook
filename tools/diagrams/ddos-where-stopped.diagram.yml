@@ -1,0 +1,32 @@
+slug: ddos-where-stopped
+title: Where each DDoS type is stopped
+subtitle: "Flat end: stopped there · a small site cannot absorb a volumetric flood on its own link"
+desc: >-
+  Where each type of DDoS attack is stopped. Attack traffic passes through the ISP's network, then a DDoS
+  protection service or CDN, then the organization's internet link, edge firewall, and origin server.
+  Volumetric floods (UDP floods, DNS or NTP amplification) fill the link, so they must be stopped upstream:
+  the ISP filters or blackholes the traffic, or the protection service absorbs it. Protocol attacks (SYN
+  floods) exhaust firewall and server state tables and are also stopped upstream, at the protection service.
+  Application-layer attacks (many valid-looking HTTP requests to expensive pages) are challenged by the
+  protection service in under-attack mode, and what gets through is handled at the origin by per-client
+  rate limits and caching. The origin accepts connections only from the protection service's address ranges.
+direction: DOWN
+nodes:
+  - {id: vol, name: Volumetric flood, sub: ["UDP floods, DNS or", NTP amplification], kind: finding}
+  - {id: proto, name: Protocol attack, sub: ["SYN floods: fill", state tables], kind: finding}
+  - {id: app, name: Application-layer attack, sub: ["valid-looking HTTP requests", to expensive pages], kind: finding}
+  - {id: isp, name: ISP network, sub: ["upstream filter or blackhole", "(Containment 1, 2)"], kind: allowed}
+  - {id: cdn, name: DDoS protection or CDN, sub: ["under-attack mode, challenges", "(Containment 3, 5)"], kind: allowed}
+  - {id: link, name: Your internet link, sub: fills first in a volumetric attack, kind: store}
+  - {id: fw, name: Edge firewall, sub: ["rules for clear patterns, if the", "link has capacity (Containment 6)"]}
+  - {id: origin, name: Origin server, sub: ["per-client rate limits, caching (Containment 4, 5);", "accepts only the protection service's ranges"], kind: focal}
+rows:
+  - [vol, proto, app]
+edges:
+  - {from: vol, to: isp, end: tee, label: stopped upstream}
+  - {from: proto, to: cdn, end: tee, label: absorbed}
+  - {from: app, to: cdn, end: tee, label: challenged}
+  - {from: isp, to: cdn}
+  - {from: cdn, to: link, label: [clean traffic and requests, that pass the challenge]}
+  - {from: link, to: fw}
+  - {from: fw, to: origin}

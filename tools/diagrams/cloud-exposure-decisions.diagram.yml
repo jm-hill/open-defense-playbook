@@ -1,0 +1,42 @@
+slug: cloud-exposure-decisions
+title: Cloud Account or Storage Exposure play decisions
+subtitle: "Two starting points, one cleanup · numbers are play steps"
+desc: >-
+  Decision flow for the Cloud Account or Storage Exposure play. Decide what was exposed. For an exposed access
+  key: record the key, its owner, and when and where it was exposed, export CloudTrail from that time, and list
+  every call from a source that is not yours and what it created (Identification 1 to 5); leave the AWS
+  quarantine policy attached, set the key to inactive, revoke the sessions of roles the attacker assumed,
+  deactivate the users and keys the attacker created, stop its instances and functions after recording them,
+  and remove outside trust policy entries (Containment 1 to 3 and 6 to 8). For a public bucket: find when it
+  became public and who changed it, list its objects and mark personal or regulated data, and find whether
+  outsiders read or wrote objects (Identification 6 to 8); turn on all four Block Public Access settings for
+  the account, or for the bucket if the account setting cannot apply yet (Containment 4 and 5). Both paths
+  check the bill per region (Identification 9). If personal data was public, Legal checks the notification
+  duties (Appendix O.5). Remediation replaces keys application by application before deleting the exposed key, removes what
+  the attacker created, and moves to temporary credentials, GuardDuty in every region, and S3 data events
+  (Remediation 1 to 8); Recovery restores changed objects from versions or backups (Recovery 3).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: "Exposure notice, public bucket, or surprise compute or cost", kind: terminal}
+  - {id: what, name: ["What was", "exposed?"], kind: decision}
+  - {id: keyid, name: Trace the key's use, sub: ["(Identification 1 to 5) CloudTrail from the", "exposure time; what the attacker created"]}
+  - {id: keyc, name: Deactivate and quarantine, sub: ["(Containment 1 to 3, 6 to 8) key inactive, sessions", "revoked, attacker users and resources stopped"], kind: focal}
+  - {id: bktid, name: Trace the bucket, sub: ["(Identification 6 to 8) when it became public,", "what it holds, who read it"]}
+  - {id: bktc, name: Block Public Access, sub: ["(Containment 4, 5) all four settings,", "account level first"], kind: focal}
+  - {id: bill, name: Check the bill in every region, sub: (Identification 9)}
+  - {id: pii, name: ["Personal data", "was public?"], kind: decision}
+  - {id: legal, name: Legal checks notification duties, sub: Appendix O.5, kind: finding}
+  - {id: rem, name: "New keys first, then delete the old", sub: ["(Remediation 1 to 8) remove attacker resources;", "temporary credentials; GuardDuty; data events"], kind: allowed}
+edges:
+  - {from: start, to: what}
+  - {from: what, from_port: W, to: keyid, label: access key}
+  - {from: what, from_port: E, to: bktid, label: public bucket}
+  - {from: keyid, to: keyc}
+  - {from: bktid, to: bktc}
+  - {from: keyc, to: bill}
+  - {from: bktc, to: bill}
+  - {from: bill, to: pii}
+  - {from: pii, from_port: E, to: legal, label: "yes"}
+  - {from: pii, from_port: S, to: rem, label: "no"}
+  - {from: legal, to: rem}

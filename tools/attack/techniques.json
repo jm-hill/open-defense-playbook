@@ -1,0 +1,1364 @@
+{
+ "tactic_order": {
+  "enterprise": [
+   "reconnaissance",
+   "resource-development",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "lateral-movement",
+   "collection",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "mobile": [
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "defense-evasion",
+   "credential-access",
+   "discovery",
+   "lateral-movement",
+   "collection",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ]
+ },
+ "tactics": {
+  "enterprise:collection": {
+   "id": "TA0009",
+   "name": "Collection"
+  },
+  "enterprise:command-and-control": {
+   "id": "TA0011",
+   "name": "Command and Control"
+  },
+  "enterprise:credential-access": {
+   "id": "TA0006",
+   "name": "Credential Access"
+  },
+  "enterprise:defense-impairment": {
+   "id": "TA0112",
+   "name": "Defense Impairment"
+  },
+  "enterprise:discovery": {
+   "id": "TA0007",
+   "name": "Discovery"
+  },
+  "enterprise:execution": {
+   "id": "TA0002",
+   "name": "Execution"
+  },
+  "enterprise:exfiltration": {
+   "id": "TA0010",
+   "name": "Exfiltration"
+  },
+  "enterprise:impact": {
+   "id": "TA0040",
+   "name": "Impact"
+  },
+  "enterprise:initial-access": {
+   "id": "TA0001",
+   "name": "Initial Access"
+  },
+  "enterprise:lateral-movement": {
+   "id": "TA0008",
+   "name": "Lateral Movement"
+  },
+  "enterprise:persistence": {
+   "id": "TA0003",
+   "name": "Persistence"
+  },
+  "enterprise:privilege-escalation": {
+   "id": "TA0004",
+   "name": "Privilege Escalation"
+  },
+  "enterprise:reconnaissance": {
+   "id": "TA0043",
+   "name": "Reconnaissance"
+  },
+  "enterprise:resource-development": {
+   "id": "TA0042",
+   "name": "Resource Development"
+  },
+  "enterprise:stealth": {
+   "id": "TA0005",
+   "name": "Stealth"
+  },
+  "mobile:collection": {
+   "id": "TA0035",
+   "name": "Collection"
+  },
+  "mobile:command-and-control": {
+   "id": "TA0037",
+   "name": "Command and Control"
+  },
+  "mobile:credential-access": {
+   "id": "TA0031",
+   "name": "Credential Access"
+  },
+  "mobile:defense-evasion": {
+   "id": "TA0030",
+   "name": "Defense Evasion"
+  },
+  "mobile:discovery": {
+   "id": "TA0032",
+   "name": "Discovery"
+  },
+  "mobile:execution": {
+   "id": "TA0041",
+   "name": "Execution"
+  },
+  "mobile:exfiltration": {
+   "id": "TA0036",
+   "name": "Exfiltration"
+  },
+  "mobile:impact": {
+   "id": "TA0034",
+   "name": "Impact"
+  },
+  "mobile:initial-access": {
+   "id": "TA0027",
+   "name": "Initial Access"
+  },
+  "mobile:lateral-movement": {
+   "id": "TA0033",
+   "name": "Lateral Movement"
+  },
+  "mobile:network-effects": {
+   "id": "TA0038",
+   "name": "Network Effects"
+  },
+  "mobile:persistence": {
+   "id": "TA0028",
+   "name": "Persistence"
+  },
+  "mobile:privilege-escalation": {
+   "id": "TA0029",
+   "name": "Privilege Escalation"
+  },
+  "mobile:remote-service-effects": {
+   "id": "TA0039",
+   "name": "Remote Service Effects"
+  }
+ },
+ "techniques": {
+  "enterprise:T1003": {
+   "name": "OS Credential Dumping",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1003.001": {
+   "name": "LSASS Memory",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1003.006": {
+   "name": "DCSync",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1005": {
+   "name": "Data from Local System",
+   "tactics": [
+    "collection"
+   ]
+  },
+  "enterprise:T1014": {
+   "name": "Rootkit",
+   "tactics": [
+    "stealth"
+   ]
+  },
+  "enterprise:T1021": {
+   "name": "Remote Services",
+   "tactics": [
+    "lateral-movement"
+   ]
+  },
+  "enterprise:T1021.001": {
+   "name": "Remote Desktop Protocol",
+   "tactics": [
+    "lateral-movement"
+   ]
+  },
+  "enterprise:T1021.002": {
+   "name": "SMB/Windows Admin Shares",
+   "tactics": [
+    "lateral-movement"
+   ]
+  },
+  "enterprise:T1021.004": {
+   "name": "SSH",
+   "tactics": [
+    "lateral-movement"
+   ]
+  },
+  "enterprise:T1040": {
+   "name": "Network Sniffing",
+   "tactics": [
+    "credential-access",
+    "discovery"
+   ]
+  },
+  "enterprise:T1046": {
+   "name": "Network Service Discovery",
+   "tactics": [
+    "discovery"
+   ]
+  },
+  "enterprise:T1047": {
+   "name": "Windows Management Instrumentation",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1048": {
+   "name": "Exfiltration Over Alternative Protocol",
+   "tactics": [
+    "exfiltration"
+   ]
+  },
+  "enterprise:T1052": {
+   "name": "Exfiltration Over Physical Medium",
+   "tactics": [
+    "exfiltration"
+   ]
+  },
+  "enterprise:T1052.001": {
+   "name": "Exfiltration over USB",
+   "tactics": [
+    "exfiltration"
+   ]
+  },
+  "enterprise:T1053": {
+   "name": "Scheduled Task/Job",
+   "tactics": [
+    "execution",
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1053.003": {
+   "name": "Cron",
+   "tactics": [
+    "execution",
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1053.005": {
+   "name": "Scheduled Task",
+   "tactics": [
+    "execution",
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1059": {
+   "name": "Command and Scripting Interpreter",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1059.001": {
+   "name": "PowerShell",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1059.004": {
+   "name": "Unix Shell",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1059.008": {
+   "name": "Network Device CLI",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1059.012": {
+   "name": "Hypervisor CLI",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1068": {
+   "name": "Exploitation for Privilege Escalation",
+   "tactics": [
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1070": {
+   "name": "Indicator Removal",
+   "tactics": [
+    "stealth"
+   ]
+  },
+  "enterprise:T1071": {
+   "name": "Application Layer Protocol",
+   "tactics": [
+    "command-and-control"
+   ]
+  },
+  "enterprise:T1071.001": {
+   "name": "Web Protocols",
+   "tactics": [
+    "command-and-control"
+   ]
+  },
+  "enterprise:T1071.004": {
+   "name": "DNS",
+   "tactics": [
+    "command-and-control"
+   ]
+  },
+  "enterprise:T1072": {
+   "name": "Software Deployment Tools",
+   "tactics": [
+    "execution",
+    "lateral-movement"
+   ]
+  },
+  "enterprise:T1078": {
+   "name": "Valid Accounts",
+   "tactics": [
+    "stealth",
+    "persistence",
+    "privilege-escalation",
+    "initial-access"
+   ]
+  },
+  "enterprise:T1078.001": {
+   "name": "Default Accounts",
+   "tactics": [
+    "stealth",
+    "persistence",
+    "privilege-escalation",
+    "initial-access"
+   ]
+  },
+  "enterprise:T1078.002": {
+   "name": "Domain Accounts",
+   "tactics": [
+    "stealth",
+    "persistence",
+    "privilege-escalation",
+    "initial-access"
+   ]
+  },
+  "enterprise:T1078.003": {
+   "name": "Local Accounts",
+   "tactics": [
+    "stealth",
+    "persistence",
+    "privilege-escalation",
+    "initial-access"
+   ]
+  },
+  "enterprise:T1078.004": {
+   "name": "Cloud Accounts",
+   "tactics": [
+    "stealth",
+    "persistence",
+    "privilege-escalation",
+    "initial-access"
+   ]
+  },
+  "enterprise:T1087": {
+   "name": "Account Discovery",
+   "tactics": [
+    "discovery"
+   ]
+  },
+  "enterprise:T1087.002": {
+   "name": "Domain Account",
+   "tactics": [
+    "discovery"
+   ]
+  },
+  "enterprise:T1090": {
+   "name": "Proxy",
+   "tactics": [
+    "command-and-control"
+   ]
+  },
+  "enterprise:T1098": {
+   "name": "Account Manipulation",
+   "tactics": [
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1098.001": {
+   "name": "Additional Cloud Credentials",
+   "tactics": [
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1098.003": {
+   "name": "Additional Cloud Roles",
+   "tactics": [
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1098.004": {
+   "name": "SSH Authorized Keys",
+   "tactics": [
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1098.005": {
+   "name": "Device Registration",
+   "tactics": [
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1105": {
+   "name": "Ingress Tool Transfer",
+   "tactics": [
+    "command-and-control"
+   ]
+  },
+  "enterprise:T1110": {
+   "name": "Brute Force",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1110.001": {
+   "name": "Password Guessing",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1110.003": {
+   "name": "Password Spraying",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1110.004": {
+   "name": "Credential Stuffing",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1114": {
+   "name": "Email Collection",
+   "tactics": [
+    "collection"
+   ]
+  },
+  "enterprise:T1114.003": {
+   "name": "Email Forwarding Rule",
+   "tactics": [
+    "collection"
+   ]
+  },
+  "enterprise:T1133": {
+   "name": "External Remote Services",
+   "tactics": [
+    "persistence",
+    "initial-access"
+   ]
+  },
+  "enterprise:T1136": {
+   "name": "Create Account",
+   "tactics": [
+    "persistence"
+   ]
+  },
+  "enterprise:T1136.002": {
+   "name": "Domain Account",
+   "tactics": [
+    "persistence"
+   ]
+  },
+  "enterprise:T1190": {
+   "name": "Exploit Public-Facing Application",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "enterprise:T1195": {
+   "name": "Supply Chain Compromise",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "enterprise:T1195.001": {
+   "name": "Compromise Software Dependencies and Development Tools",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "enterprise:T1195.002": {
+   "name": "Compromise Software Supply Chain",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "enterprise:T1199": {
+   "name": "Trusted Relationship",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "enterprise:T1200": {
+   "name": "Hardware Additions",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "enterprise:T1204": {
+   "name": "User Execution",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1204.002": {
+   "name": "Malicious File",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1210": {
+   "name": "Exploitation of Remote Services",
+   "tactics": [
+    "lateral-movement"
+   ]
+  },
+  "enterprise:T1213": {
+   "name": "Data from Information Repositories",
+   "tactics": [
+    "collection"
+   ]
+  },
+  "enterprise:T1213.003": {
+   "name": "Code Repositories",
+   "tactics": [
+    "collection"
+   ]
+  },
+  "enterprise:T1218": {
+   "name": "System Binary Proxy Execution",
+   "tactics": [
+    "stealth"
+   ]
+  },
+  "enterprise:T1218.005": {
+   "name": "Mshta",
+   "tactics": [
+    "stealth"
+   ]
+  },
+  "enterprise:T1218.011": {
+   "name": "Rundll32",
+   "tactics": [
+    "stealth"
+   ]
+  },
+  "enterprise:T1219": {
+   "name": "Remote Access Tools",
+   "tactics": [
+    "command-and-control"
+   ]
+  },
+  "enterprise:T1219.002": {
+   "name": "Remote Desktop Software",
+   "tactics": [
+    "command-and-control"
+   ]
+  },
+  "enterprise:T1482": {
+   "name": "Domain Trust Discovery",
+   "tactics": [
+    "discovery"
+   ]
+  },
+  "enterprise:T1484": {
+   "name": "Domain or Tenant Policy Modification",
+   "tactics": [
+    "defense-impairment",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1484.001": {
+   "name": "Group Policy Modification",
+   "tactics": [
+    "defense-impairment",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1484.002": {
+   "name": "Trust Modification",
+   "tactics": [
+    "defense-impairment",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1485": {
+   "name": "Data Destruction",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1486": {
+   "name": "Data Encrypted for Impact",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1489": {
+   "name": "Service Stop",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1490": {
+   "name": "Inhibit System Recovery",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1491": {
+   "name": "Defacement",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1491.002": {
+   "name": "External Defacement",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1495": {
+   "name": "Firmware Corruption",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1496": {
+   "name": "Resource Hijacking",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1496.001": {
+   "name": "Compute Hijacking",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1496.002": {
+   "name": "Bandwidth Hijacking",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1496.003": {
+   "name": "SMS Pumping",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1496.004": {
+   "name": "Cloud Service Hijacking",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1498": {
+   "name": "Network Denial of Service",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1498.001": {
+   "name": "Direct Network Flood",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1498.002": {
+   "name": "Reflection Amplification",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1499": {
+   "name": "Endpoint Denial of Service",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1499.002": {
+   "name": "Service Exhaustion Flood",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1499.003": {
+   "name": "Application Exhaustion Flood",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1505": {
+   "name": "Server Software Component",
+   "tactics": [
+    "persistence"
+   ]
+  },
+  "enterprise:T1505.003": {
+   "name": "Web Shell",
+   "tactics": [
+    "persistence"
+   ]
+  },
+  "enterprise:T1528": {
+   "name": "Steal Application Access Token",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1529": {
+   "name": "System Shutdown/Reboot",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1530": {
+   "name": "Data from Cloud Storage",
+   "tactics": [
+    "collection"
+   ]
+  },
+  "enterprise:T1534": {
+   "name": "Internal Spearphishing",
+   "tactics": [
+    "lateral-movement"
+   ]
+  },
+  "enterprise:T1537": {
+   "name": "Transfer Data to Cloud Account",
+   "tactics": [
+    "exfiltration"
+   ]
+  },
+  "enterprise:T1539": {
+   "name": "Steal Web Session Cookie",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1543": {
+   "name": "Create or Modify System Process",
+   "tactics": [
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1543.002": {
+   "name": "Systemd Service",
+   "tactics": [
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1543.003": {
+   "name": "Windows Service",
+   "tactics": [
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1547": {
+   "name": "Boot or Logon Autostart Execution",
+   "tactics": [
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1547.001": {
+   "name": "Registry Run Keys / Startup Folder",
+   "tactics": [
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1550": {
+   "name": "Use Alternate Authentication Material",
+   "tactics": [
+    "lateral-movement"
+   ]
+  },
+  "enterprise:T1550.004": {
+   "name": "Web Session Cookie",
+   "tactics": [
+    "lateral-movement"
+   ]
+  },
+  "enterprise:T1552": {
+   "name": "Unsecured Credentials",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1552.001": {
+   "name": "Credentials In Files",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1552.004": {
+   "name": "Private Keys",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1552.005": {
+   "name": "Cloud Instance Metadata API",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1553": {
+   "name": "Subvert Trust Controls",
+   "tactics": [
+    "defense-impairment"
+   ]
+  },
+  "enterprise:T1553.002": {
+   "name": "Code Signing",
+   "tactics": [
+    "defense-impairment"
+   ]
+  },
+  "enterprise:T1553.004": {
+   "name": "Install Root Certificate",
+   "tactics": [
+    "defense-impairment"
+   ]
+  },
+  "enterprise:T1554": {
+   "name": "Compromise Host Software Binary",
+   "tactics": [
+    "persistence"
+   ]
+  },
+  "enterprise:T1555": {
+   "name": "Credentials from Password Stores",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1555.003": {
+   "name": "Credentials from Web Browsers",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1556": {
+   "name": "Modify Authentication Process",
+   "tactics": [
+    "defense-impairment",
+    "persistence",
+    "credential-access"
+   ]
+  },
+  "enterprise:T1556.004": {
+   "name": "Network Device Authentication",
+   "tactics": [
+    "defense-impairment",
+    "persistence",
+    "credential-access"
+   ]
+  },
+  "enterprise:T1556.006": {
+   "name": "Multi-Factor Authentication",
+   "tactics": [
+    "defense-impairment",
+    "persistence",
+    "credential-access"
+   ]
+  },
+  "enterprise:T1556.007": {
+   "name": "Hybrid Identity",
+   "tactics": [
+    "defense-impairment",
+    "persistence",
+    "credential-access"
+   ]
+  },
+  "enterprise:T1557": {
+   "name": "Adversary-in-the-Middle",
+   "tactics": [
+    "credential-access",
+    "collection"
+   ]
+  },
+  "enterprise:T1557.004": {
+   "name": "Evil Twin",
+   "tactics": [
+    "credential-access",
+    "collection"
+   ]
+  },
+  "enterprise:T1558": {
+   "name": "Steal or Forge Kerberos Tickets",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1558.003": {
+   "name": "Kerberoasting",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1558.004": {
+   "name": "AS-REP Roasting",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1561": {
+   "name": "Disk Wipe",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1561.002": {
+   "name": "Disk Structure Wipe",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1564": {
+   "name": "Hide Artifacts",
+   "tactics": [
+    "stealth"
+   ]
+  },
+  "enterprise:T1564.004": {
+   "name": "NTFS File Attributes",
+   "tactics": [
+    "stealth"
+   ]
+  },
+  "enterprise:T1564.008": {
+   "name": "Email Hiding Rules",
+   "tactics": [
+    "stealth"
+   ]
+  },
+  "enterprise:T1566": {
+   "name": "Phishing",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "enterprise:T1566.001": {
+   "name": "Spearphishing Attachment",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "enterprise:T1566.002": {
+   "name": "Spearphishing Link",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "enterprise:T1566.004": {
+   "name": "Spearphishing Voice",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "enterprise:T1567": {
+   "name": "Exfiltration Over Web Service",
+   "tactics": [
+    "exfiltration"
+   ]
+  },
+  "enterprise:T1567.002": {
+   "name": "Exfiltration to Cloud Storage",
+   "tactics": [
+    "exfiltration"
+   ]
+  },
+  "enterprise:T1568": {
+   "name": "Dynamic Resolution",
+   "tactics": [
+    "command-and-control"
+   ]
+  },
+  "enterprise:T1568.002": {
+   "name": "Domain Generation Algorithms",
+   "tactics": [
+    "command-and-control"
+   ]
+  },
+  "enterprise:T1569": {
+   "name": "System Services",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1569.002": {
+   "name": "Service Execution",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1570": {
+   "name": "Lateral Tool Transfer",
+   "tactics": [
+    "lateral-movement"
+   ]
+  },
+  "enterprise:T1571": {
+   "name": "Non-Standard Port",
+   "tactics": [
+    "command-and-control"
+   ]
+  },
+  "enterprise:T1572": {
+   "name": "Protocol Tunneling",
+   "tactics": [
+    "command-and-control"
+   ]
+  },
+  "enterprise:T1574": {
+   "name": "Hijack Execution Flow",
+   "tactics": [
+    "stealth",
+    "execution"
+   ]
+  },
+  "enterprise:T1574.006": {
+   "name": "Dynamic Linker Hijacking",
+   "tactics": [
+    "stealth",
+    "execution"
+   ]
+  },
+  "enterprise:T1580": {
+   "name": "Cloud Infrastructure Discovery",
+   "tactics": [
+    "discovery"
+   ]
+  },
+  "enterprise:T1583": {
+   "name": "Acquire Infrastructure",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1583.001": {
+   "name": "Domains",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1583.008": {
+   "name": "Malvertising",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1584": {
+   "name": "Compromise Infrastructure",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1584.001": {
+   "name": "Domains",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1584.002": {
+   "name": "DNS Server",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1585": {
+   "name": "Establish Accounts",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1587": {
+   "name": "Develop Capabilities",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1587.003": {
+   "name": "Digital Certificates",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1588": {
+   "name": "Obtain Capabilities",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1588.004": {
+   "name": "Digital Certificates",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1595": {
+   "name": "Active Scanning",
+   "tactics": [
+    "reconnaissance"
+   ]
+  },
+  "enterprise:T1595.002": {
+   "name": "Vulnerability Scanning",
+   "tactics": [
+    "reconnaissance"
+   ]
+  },
+  "enterprise:T1598": {
+   "name": "Phishing for Information",
+   "tactics": [
+    "reconnaissance"
+   ]
+  },
+  "enterprise:T1598.004": {
+   "name": "Spearphishing Voice",
+   "tactics": [
+    "reconnaissance"
+   ]
+  },
+  "enterprise:T1608": {
+   "name": "Stage Capabilities",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1608.005": {
+   "name": "Link Target",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1610": {
+   "name": "Deploy Container",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1611": {
+   "name": "Escape to Host",
+   "tactics": [
+    "privilege-escalation"
+   ]
+  },
+  "enterprise:T1621": {
+   "name": "Multi-Factor Authentication Request Generation",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1649": {
+   "name": "Steal or Forge Authentication Certificates",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "enterprise:T1657": {
+   "name": "Financial Theft",
+   "tactics": [
+    "impact"
+   ]
+  },
+  "enterprise:T1669": {
+   "name": "Wi-Fi Networks",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "enterprise:T1675": {
+   "name": "ESXi Administration Command",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1677": {
+   "name": "Poisoned Pipeline Execution",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1683": {
+   "name": "Generate Content",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1683.002": {
+   "name": "Audio-Visual Content",
+   "tactics": [
+    "resource-development"
+   ]
+  },
+  "enterprise:T1684": {
+   "name": "Social Engineering",
+   "tactics": [
+    "stealth"
+   ]
+  },
+  "enterprise:T1684.001": {
+   "name": "Impersonation",
+   "tactics": [
+    "stealth"
+   ]
+  },
+  "enterprise:T1684.002": {
+   "name": "Email Spoofing",
+   "tactics": [
+    "stealth"
+   ]
+  },
+  "enterprise:T1685": {
+   "name": "Disable or Modify Tools",
+   "tactics": [
+    "defense-impairment"
+   ]
+  },
+  "enterprise:T1685.002": {
+   "name": "Disable or Modify Cloud Log",
+   "tactics": [
+    "defense-impairment"
+   ]
+  },
+  "enterprise:T1685.005": {
+   "name": "Clear Windows Event Logs",
+   "tactics": [
+    "defense-impairment"
+   ]
+  },
+  "enterprise:T1698": {
+   "name": "Indirect Prompt Injection",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1699": {
+   "name": "Direct Prompt Injection",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "enterprise:T1700": {
+   "name": "AI-Enabled Exfiltration",
+   "tactics": [
+    "exfiltration"
+   ]
+  },
+  "mobile:T1417": {
+   "name": "Input Capture",
+   "tactics": [
+    "collection",
+    "credential-access"
+   ]
+  },
+  "mobile:T1417.002": {
+   "name": "GUI Input Capture",
+   "tactics": [
+    "credential-access",
+    "collection"
+   ]
+  },
+  "mobile:T1430": {
+   "name": "Location Tracking",
+   "tactics": [
+    "collection",
+    "discovery"
+   ]
+  },
+  "mobile:T1453": {
+   "name": "Abuse Accessibility Features",
+   "tactics": [
+    "collection",
+    "credential-access"
+   ]
+  },
+  "mobile:T1461": {
+   "name": "Lockscreen Bypass",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "mobile:T1476": {
+   "name": "Deliver Malicious Application via Other Means",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "mobile:T1626": {
+   "name": "Abuse Elevation Control Mechanism",
+   "tactics": [
+    "privilege-escalation"
+   ]
+  },
+  "mobile:T1626.001": {
+   "name": "Device Administrator Permissions",
+   "tactics": [
+    "privilege-escalation"
+   ]
+  },
+  "mobile:T1630": {
+   "name": "Indicator Removal on Host",
+   "tactics": [
+    "defense-evasion"
+   ]
+  },
+  "mobile:T1630.003": {
+   "name": "Disguise Root/Jailbreak Indicators",
+   "tactics": [
+    "defense-evasion"
+   ]
+  },
+  "mobile:T1658": {
+   "name": "Exploitation for Client Execution",
+   "tactics": [
+    "execution"
+   ]
+  }
+ },
+ "version": {
+  "enterprise": "20.1",
+  "mobile": "20.1"
+ }
+}

@@ -1,0 +1,26 @@
+slug: acquisition-chain
+title: Disk acquisition chain
+subtitle: "Appendix M.4 steps 17 to 25 · the original is never examined; analysis happens only on the working copy"
+desc: >-
+  Disk acquisition chain from Appendix M.4. The source disk connects to the acquisition host only through a
+  hardware or software write blocker. The acquisition host writes a raw or E01 image and calculates a SHA-256
+  hash of the source and of the image. If the two hashes match, the result is recorded; if they do not, the
+  mismatch and the errors go in the acquisition log and the image is kept. A working copy is made from the
+  image, and only the working copy is examined. The original image and an archive copy go to evidence
+  storage, and every transfer is recorded in the custody record.
+direction: DOWN
+nodes:
+  - {id: src, name: Source disk, sub: ["the subject's drive,", "never written to"], kind: external}
+  - {id: wb, name: Write blocker, sub: ["hardware, or a tested", "software blocker (17)"], kind: focal}
+  - {id: acq, name: Acquisition host, sub: ["raw or E01 image (18)", "SHA-256 of source and image (19, 20)"]}
+  - {id: match, name: ["Hashes", "match?"], kind: decision}
+  - {id: log, name: Record the mismatch, sub: ["errors in the acquisition log;", "keep the image (22, 23)"], kind: finding}
+  - {id: orig, name: Original image, sub: ["and archive copy go to", "evidence storage (25)"], kind: store}
+  - {id: work, name: Working copy, sub: ["the only copy that is", "examined (24)"], kind: allowed}
+edges:
+  - {from: src, to: wb}
+  - {from: wb, to: acq, label: read only}
+  - {from: acq, to: match, label: compare (21)}
+  - {from: match, from_port: W, to: orig, label: "yes"}
+  - {from: match, from_port: E, to: log, label: "no"}
+  - {from: orig, to: work, label: copy}

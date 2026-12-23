@@ -1,0 +1,31 @@
+slug: crypto-decision-tree
+title: Crypto decision tree
+subtitle: "Start at the top: what must the cryptography do?"
+desc: >-
+  Decision tree from the goal of the cryptography to the mechanism. To keep data secret: TLS 1.2 or 1.3
+  with the server certificate validated for data in transit, AES-GCM with keys stored apart from the data
+  for data at rest. To detect changes: a SHA-256 or SHA-3 checksum compared with a trusted copy when no
+  attacker can change the data; HMAC-SHA-256 with a shared key when only parties that share the key verify
+  it; a digital signature (ECDSA, EdDSA, or RSA-PSS) with a certificate when others must verify who made it.
+  To store passwords: a password hashing scheme with a salt and a cost factor, Argon2id, or PBKDF2 where FIPS is required.
+nodes:
+  - {id: goal, name: ["What must the", "cryptography do?"], kind: decision}
+  - {id: where, name: ["Where is", "the data?"], kind: decision}
+  - {id: attack, name: ["Can an attacker", "change the data?"], kind: decision}
+  - {id: verify, name: ["Must others verify", "who made it?"], kind: decision}
+  - {id: pwd, name: Password hashing scheme, sub: ["salt + cost factor", "Argon2id; PBKDF2", "where FIPS is required"], kind: focal}
+  - {id: tls, name: TLS 1.2 or 1.3, sub: validate the server certificate}
+  - {id: gcm, name: AES-GCM, sub: ["authenticated encryption,", "keys stored apart from the data"]}
+  - {id: sum, name: SHA-256 or SHA-3 checksum, sub: compared with a trusted copy}
+  - {id: hmac, name: HMAC-SHA-256, sub: shared secret key}
+  - {id: sig, name: Digital signature, sub: ["ECDSA, EdDSA, or RSA-PSS", "with a certificate"]}
+edges:
+  - {from: goal, from_port: W, to: where, label: keep data secret}
+  - {from: goal, from_port: S, to: attack, label: detect changes}
+  - {from: goal, from_port: E, to: pwd, label: store passwords, status: accent}
+  - {from: where, from_port: W, to: tls, label: in transit}
+  - {from: where, from_port: E, to: gcm, label: at rest}
+  - {from: attack, from_port: W, to: sum, label: ["no: accidental", "corruption only"]}
+  - {from: attack, from_port: E, to: verify, label: "yes"}
+  - {from: verify, from_port: W, to: hmac, label: ["no: only parties", "that share the key"]}
+  - {from: verify, from_port: E, to: sig, label: ["yes: also proves", "the author"]}

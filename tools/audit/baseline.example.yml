@@ -1,0 +1,120 @@
+# Host config baseline. Copy to baseline.yml (gitignored) and tune per role.
+# baseline.py reads the live value for each key with a read-only command and
+# reports drift. Sections and keys you omit are not checked. Values are matched
+# as strings after trimming; a list accepts any one of its values.
+# Run baseline.py as root: sshd, shadow, auditd, and firewall need it.
+# A JSON file with the same structure works too (--baseline baseline.json),
+# for hosts without PyYAML.
+
+sshd:
+  # from `sshd -T` (effective config). kbdinteractiveauthentication is read as
+  # challengeresponseauthentication on OpenSSH older than 8.7.
+  permitrootlogin: "no"
+  passwordauthentication: "no"
+  kbdinteractiveauthentication: "no"
+  permitemptypasswords: "no"
+  pubkeyauthentication: "yes"
+  x11forwarding: "no"
+  maxauthtries: ["3", "4"]
+  # P.8 SSH user certificates, if you use them:
+  # trustedusercakeys: /etc/ssh/user_ca.pub
+  # authorizedprincipalsfile: /etc/ssh/principals/%u
+
+sysctl:
+  net.ipv4.conf.all.rp_filter: ["1", "2"]     # 2 (loose) suits multi-homed hosts
+  net.ipv4.conf.all.accept_redirects: "0"
+  net.ipv4.conf.all.send_redirects: "0"
+  net.ipv4.conf.all.accept_source_route: "0"
+  net.ipv4.conf.all.log_martians: "1"
+  net.ipv6.conf.all.accept_redirects: "0"
+  net.ipv4.tcp_syncookies: "1"
+  kernel.randomize_va_space: "2"
+  kernel.kptr_restrict: ["1", "2"]
+  kernel.dmesg_restrict: "1"
+  kernel.yama.ptrace_scope: ["1", "2", "3"]
+  kernel.unprivileged_bpf_disabled: ["1", "2"]
+  fs.protected_hardlinks: "1"
+  fs.protected_symlinks: "1"
+  fs.suid_dumpable: "0"
+
+firewall:
+  # Default inbound action, read from ufw, firewalld, nftables, or iptables
+  # (the first one that is active). firewalld's "default" target reports as reject.
+  default_input: ["drop", "deny", "reject"]
+
+docker_daemon:
+  # keys read from /etc/docker/daemon.json; a key that is absent runs at Docker's default
+  live-restore: true          # keeps standalone containers up during a daemon restart; no effect on Swarm services
+  no-new-privileges: true
+  userland-proxy: false
+
+services:
+  # systemd unit: expected ActiveState, or {active: ..., enabled: ...} to also
+  # check that it starts at boot (P.5: a firewall started by hand leaves the boot window open).
+  auditd.service: {active: active, enabled: enabled}
+  # Debian and Ubuntu:
+  unattended-upgrades.service: active
+  ufw.service: {active: active, enabled: enabled}
+  # RHEL family instead:
+  # firewalld.service: {active: active, enabled: enabled}
+  # dnf-automatic-install.timer: active
+
+files:
+  /var/run/docker.sock: {owner: root, group: docker, mode: "0660", required: false}   # P.4
+  /etc/shadow: {owner: root, mode_max: "0640"}
+  /etc/ssh/sshd_config: {owner: root, mode_max: "0644"}
+
+mounts:
+  /dev/shm: [nodev, nosuid, noexec]
+  # /tmp: [nodev, nosuid]
+
+auditd:
+  enabled: "2"                # P.5 locked audit rules; "1" means on but changeable
+
+mac:
+  # any one of these is enough
+  - selinux enforcing
+  - apparmor enabled
+
+time:
+  synchronized: "yes"         # K.14
+
+updates:
+  automatic: true             # apt unattended-upgrades really enabled, or a dnf automatic timer that applies updates
+  reboot_required: false      # an installed kernel or library update is not running yet
+
+encryption:
+  root_on_luks: true          # P.6; set false for servers that boot unattended without a key server
+
+accounts:
+  uid0: [root]
+  no_empty_passwords: true
+  password_allowed: [root]    # accounts that may hold a password hash (P.5, PAM login realms)
+  history_not_devnull: true
+
+groups:
+  # every member of docker is root on the host (P.4)
+  docker: []
+  sudo: [admin]
+  wheel: [admin]
+
+listening:
+  # ports allowed to listen on a non-loopback address; anything else is drift
+  tcp: [22]
+  udp: []
+
+proxmox:
+  # Proxmox VE nodes only (P.5, P.7); skipped elsewhere.
+  tfa_required: true          # every enabled user, local and directory, has TOTP, WebAuthn, or another factor
+  tfa_exempt: []              # users allowed without one; keep empty unless a role cannot log in to the console
+  token_privsep_required: true
+
+# Walks / on the root filesystem only. Slow on large disks; leave it out of
+# frequent runs. Build the SUID list from a clean install of the same image.
+# filesystem:
+#   suid_allowed:
+#     - /usr/bin/passwd
+#     - /usr/bin/sudo
+#     - /usr/bin/su
+#   no_world_writable_without_sticky: true
+#   exclude: [/proc, /sys, /dev, /run, /var/lib/docker, /var/lib/containers]

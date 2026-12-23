@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rule order: first match wins</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #F7F9FB; padding: 2rem; }
+    svg { display: block; width: 100%; min-width: 800px; }
+    .sans { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 1120 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fro-title fro-desc">
+    <title id="fro-title">Rule order: first match wins</title>
+    <desc id="fro-desc">The same packet, TCP to the web server 192.168.4.2 on port 443, checked against two orders of the K.4 example ruleset. Rules are read top to bottom and the first match decides. In the correct order the pass rules for the web server come first, so the packet matches rule 2 and passes, and other port 443 traffic still meets the block rules below. In the wrong order the broad rule that blocks port 443 to any destination sits above the pass rule, so the packet matches it and is blocked: the pass rule below can never match. Every list ends with an implicit deny that catches anything no rule matched.</desc>
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4F6478"/></marker>
+    </defs>
+    <rect x="0" y="0" width="1120" height="520" fill="#F7F9FB"/>
+    <text x="28" y="42" class="sans" fill="#16263A" font-size="22" font-weight="600">Rule order: first match wins</text>
+    <text x="28" y="64" class="mono" fill="#52677D" font-size="11">K.4 example ruleset · rules are read top to bottom; the first rule that matches decides, and nothing after it is read</text>
+
+    <!-- packet -->
+    <rect x="390" y="88" width="340" height="44" rx="22" fill="#EEF2F5" stroke="#52677D" stroke-width="1.2"/>
+    <text x="560" y="108" text-anchor="middle" class="sans" fill="#16263A" font-size="14" font-weight="600">Packet: TCP to 192.168.4.2, port 443</text>
+    <text x="560" y="124" text-anchor="middle" class="mono" fill="#52677D" font-size="11">a visitor opening the web site</text>
+    <path d="M500 132 L270 168" stroke="#4F6478" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+    <path d="M620 132 L850 168" stroke="#4F6478" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+
+    <!-- correct order -->
+    <text x="60" y="190" class="mono" fill="#2F7A4D" font-size="11" letter-spacing="0.06em">CORRECT ORDER: SPECIFIC RULES FIRST</text>
+    <g class="mono" font-size="12">
+      <rect x="60" y="202" width="440" height="40" rx="5" fill="#F7F9FB" stroke="#16263A" stroke-width="1"/>
+      <text x="76" y="226" fill="#16263A">1</text><text x="98" y="226" fill="#16263A">Pass</text><text x="160" y="226" fill="#16263A">dest 192.168.4.2</text><text x="292" y="226" fill="#16263A">port 80</text>
+      <text x="484" y="226" text-anchor="end" fill="#52677D">no match</text>
+      <rect x="60" y="248" width="440" height="40" rx="5" fill="#EAF3EE" stroke="#2F7A4D" stroke-width="2.2"/>
+      <text x="76" y="272" fill="#16263A">2</text><text x="98" y="272" fill="#16263A">Pass</text><text x="160" y="272" fill="#16263A">dest 192.168.4.2</text><text x="292" y="272" fill="#16263A">port 443</text>
+      <text x="484" y="272" text-anchor="end" fill="#2F7A4D" font-weight="500">MATCH: passes</text>
+      <rect x="60" y="294" width="440" height="40" rx="5" fill="#F7F9FB" stroke="#C3CDD6" stroke-width="1"/>
+      <text x="76" y="318" fill="#8796A5">3</text><text x="98" y="318" fill="#8796A5">Block</text><text x="160" y="318" fill="#8796A5">dest any</text><text x="292" y="318" fill="#8796A5">port 80</text>
+      <text x="484" y="318" text-anchor="end" fill="#8796A5">not read</text>
+      <rect x="60" y="340" width="440" height="40" rx="5" fill="#F7F9FB" stroke="#C3CDD6" stroke-width="1"/>
+      <text x="76" y="364" fill="#8796A5">4</text><text x="98" y="364" fill="#8796A5">Block</text><text x="160" y="364" fill="#8796A5">dest any</text><text x="292" y="364" fill="#8796A5">port 443</text>
+      <text x="484" y="364" text-anchor="end" fill="#8796A5">not read</text>
+      <rect x="60" y="386" width="440" height="40" rx="5" fill="#F7F9FB" stroke="#C3CDD6" stroke-width="1" stroke-dasharray="5,4"/>
+      <text x="98" y="410" fill="#8796A5">Implicit deny: everything else</text>
+    </g>
+    <text x="60" y="456" class="mono" fill="#52677D" font-size="11">The web server is reachable; port 80 and 443 traffic</text>
+    <text x="60" y="472" class="mono" fill="#52677D" font-size="11">to any other host still meets rules 3 and 4.</text>
+
+    <!-- wrong order -->
+    <text x="620" y="190" class="mono" fill="#A3473F" font-size="11" letter-spacing="0.06em">WRONG ORDER: BROAD BLOCK ABOVE THE PASS</text>
+    <g class="mono" font-size="12">
+      <rect x="620" y="202" width="440" height="40" rx="5" fill="#F7F9FB" stroke="#16263A" stroke-width="1"/>
+      <text x="636" y="226" fill="#16263A">1</text><text x="658" y="226" fill="#16263A">Block</text><text x="720" y="226" fill="#16263A">dest any</text><text x="852" y="226" fill="#16263A">port 80</text>
+      <text x="1044" y="226" text-anchor="end" fill="#52677D">no match</text>
+      <rect x="620" y="248" width="440" height="40" rx="5" fill="#F7ECEB" stroke="#A3473F" stroke-width="2.2"/>
+      <text x="636" y="272" fill="#16263A">2</text><text x="658" y="272" fill="#16263A">Block</text><text x="720" y="272" fill="#16263A">dest any</text><text x="852" y="272" fill="#16263A">port 443</text>
+      <text x="1044" y="272" text-anchor="end" fill="#A3473F" font-weight="500">MATCH: blocked</text>
+      <rect x="620" y="294" width="440" height="40" rx="5" fill="#F7F9FB" stroke="#C3CDD6" stroke-width="1"/>
+      <text x="636" y="318" fill="#8796A5">3</text><text x="658" y="318" fill="#8796A5">Pass</text><text x="720" y="318" fill="#8796A5">dest 192.168.4.2</text><text x="852" y="318" fill="#8796A5">port 80</text>
+      <text x="1044" y="318" text-anchor="end" fill="#8796A5">never matches</text>
+      <rect x="620" y="340" width="440" height="40" rx="5" fill="#F7F9FB" stroke="#C3CDD6" stroke-width="1"/>
+      <text x="636" y="364" fill="#8796A5">4</text><text x="658" y="364" fill="#8796A5">Pass</text><text x="720" y="364" fill="#8796A5">dest 192.168.4.2</text><text x="852" y="364" fill="#8796A5">port 443</text>
+      <text x="1044" y="364" text-anchor="end" fill="#8796A5">never matches</text>
+      <rect x="620" y="386" width="440" height="40" rx="5" fill="#F7F9FB" stroke="#C3CDD6" stroke-width="1" stroke-dasharray="5,4"/>
+      <text x="658" y="410" fill="#8796A5">Implicit deny: everything else</text>
+    </g>
+    <text x="620" y="456" class="mono" fill="#52677D" font-size="11">The web site is down. Rules 3 and 4 are shadowed:</text>
+    <text x="620" y="472" class="mono" fill="#52677D" font-size="11">a broader rule above them always matches first.</text>
+  </svg>
+</body>
+</html>

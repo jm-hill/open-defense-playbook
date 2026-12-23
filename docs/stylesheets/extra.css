@@ -1,0 +1,21 @@
+/* Brand colors: navy header, amber accent. Logo: docs/assets/images/logo.svg (header) and favicon.svg (tile). */
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #16263A;
+  --md-primary-fg-color--light: #24394F;
+  --md-primary-fg-color--dark: #0E1A24;
+  --md-primary-bg-color: #EEF2F5;
+  --md-accent-fg-color: #A85F00;
+  --md-typeset-a-color: #1F5A8A;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #16263A;
+  --md-primary-fg-color--light: #24394F;
+  --md-primary-fg-color--dark: #0E1A24;
+  --md-primary-bg-color: #EEF2F5;
+  --md-accent-fg-color: #F2A93B;
+  --md-typeset-a-color: #7FB8E0;
+}
+
+/* The header logo is the mark without its tile; give it room. */
+.md-header__button.md-logo img { height: 1.6rem; }

@@ -1,0 +1,45 @@
+slug: windows-intrusion-decisions
+title: Windows Intrusion play decisions
+subtitle: "Memory before isolation, then follow the accounts · numbers are play steps"
+desc: >-
+  Decision flow for the Windows Intrusion play. Confirm the activity with a second source (Identification 1),
+  capture memory before changing anything (Identification 3), collect the volatile data and event logs with a
+  triage collector, and build a timeline of logons, privilege use, tools, persistence, and connections
+  (Identification 4 to 8). Identify the accounts the attacker used and every host they logged on to
+  (Identification 9). Isolate the host through the EDR and keep the EDR connection open, or disconnect it at the
+  switch port if it has no EDR, and do not stop or reboot it (Containment 1 to 3). Disable the attacker's
+  accounts, reset their passwords, and sign out their sessions on all hosts (Containment 4 to 6), then repeat
+  Identification 3 to 6 on each other host those accounts reached (Containment 9). If a domain administrator
+  account was used, reset krbtgt (long-term 1). Erase and reinstall the host, remove the persistence items from
+  all other hosts, reset the passwords of every account that logged on during the attacker's access along with
+  service and local administrator passwords, deploy Windows LAPS, and close the initial access point
+  (Remediation 1 to 6).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: Suspicious activity on a Windows host, kind: terminal}
+  - {id: conf, name: Confirm with a second source, sub: (Identification 1)}
+  - {id: mem, name: Capture memory first, sub: (3) before anything changes the host, kind: focal}
+  - {id: tl, name: Collect and build the timeline, sub: ["(4 to 8) logons, privilege use, tools,", "persistence, connections"]}
+  - {id: accts, name: Find the accounts and every host they reached, sub: (9)}
+  - {id: edr, name: ["Host has", "EDR?"], kind: decision}
+  - {id: iso, name: Isolate through the EDR, sub: ["(Containment 1) keep the", "EDR connection open"]}
+  - {id: port, name: Disconnect at the switch port, sub: ["(2) do not stop or", "reboot the host (3)"]}
+  - {id: acc, name: "Disable, reset, sign out the accounts", sub: ["(4 to 6) then repeat Identification", "3 to 6 on each host they reached (9)"], kind: finding}
+  - {id: da, name: ["Domain admin", "account used?"], kind: decision}
+  - {id: krb, name: Reset krbtgt, sub: (long-term 1) as in the Ransomware play}
+  - {id: rem, name: Erase and reinstall; remove persistence everywhere, sub: ["(Remediation 1 to 6) reset passwords,", "deploy LAPS, close the way in"], kind: allowed}
+edges:
+  - {from: start, to: conf}
+  - {from: conf, to: mem}
+  - {from: mem, to: tl}
+  - {from: tl, to: accts}
+  - {from: accts, to: edr}
+  - {from: edr, from_port: W, to: iso, label: "yes"}
+  - {from: edr, from_port: E, to: port, label: "no"}
+  - {from: iso, to: acc}
+  - {from: port, to: acc}
+  - {from: acc, to: da}
+  - {from: da, from_port: E, to: krb, label: "yes"}
+  - {from: da, from_port: S, to: rem, label: "no"}
+  - {from: krb, to: rem}

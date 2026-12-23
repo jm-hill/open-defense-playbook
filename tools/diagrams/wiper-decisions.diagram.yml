@@ -1,0 +1,43 @@
+slug: wiper-decisions
+title: Destructive Attack (Wiper) play decisions
+subtitle: "Stop the spread first, then decide wiper or ransomware · numbers are play steps"
+desc: >-
+  Decision flow for the Destructive Attack (Wiper) play. Start from hosts that fail to boot or data that was
+  overwritten. Find the deployment path (Identification 2), then disable it, disconnect the affected segments,
+  and disconnect the backups (Containment 1 to 3). Decide whether this is ransomware or a wiper
+  (Identification 7): if the note gives a working contact and the malware keeps a key, follow the Ransomware
+  play. Otherwise treat it as a wiper: keep hosts that still work turned on and disconnected, because some
+  wipers act at the next reboot, and stop scheduled reboots and update deployments (Containment 5 and 6). If a
+  domain administrator account was used, reset krbtgt two times (Remediation 4). Erase each affected host and
+  install it again from a known-good image (Remediation 5), and install the vendor's firmware again on any host
+  with firmware changes (Remediation 6). Restore in the Section 17 order from a backup made before the
+  earliest attacker activity (Recovery 1 and 2).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: Hosts fail to boot or data overwritten, kind: terminal}
+  - {id: path, name: Find the deployment path, sub: ["(Identification 2) new GPOs, deployment", "jobs, scheduled tasks, agent tasks"]}
+  - {id: stop, name: "Disable the path, disconnect segments and backups", sub: (Containment 1 to 3), kind: focal}
+  - {id: kind, name: ["Working contact", "and a key kept?"], kind: decision}
+  - {id: rw, name: Ransomware play, sub: (Identification 7)}
+  - {id: keep, name: Keep working hosts on and disconnected, sub: ["(5, 6) some wipers act at the next", "reboot; stop scheduled reboots"], kind: finding}
+  - {id: da, name: ["Domain admin", "account used?"], kind: decision}
+  - {id: krb, name: Reset krbtgt two times, sub: (Remediation 4)}
+  - {id: erase, name: Erase and install from a known-good image, sub: ["(5) do not repair a wiped", "boot record and keep the host"]}
+  - {id: fw, name: ["Firmware", "changed?"], kind: decision}
+  - {id: fwfix, name: Install the vendor's firmware again, sub: (Remediation 6)}
+  - {id: restore, name: Restore in the Section 17 order, sub: ["(Recovery 1, 2) from before the", "earliest attacker activity"], kind: allowed}
+edges:
+  - {from: start, to: path}
+  - {from: path, to: stop}
+  - {from: stop, to: kind}
+  - {from: kind, from_port: E, to: rw, label: "yes"}
+  - {from: kind, from_port: S, to: keep, label: "no: wiper"}
+  - {from: keep, to: da}
+  - {from: da, from_port: E, to: krb, label: "yes"}
+  - {from: da, from_port: S, to: erase, label: "no"}
+  - {from: krb, to: erase}
+  - {from: erase, to: fw}
+  - {from: fw, from_port: E, to: fwfix, label: "yes"}
+  - {from: fw, from_port: S, to: restore, label: "no"}
+  - {from: fwfix, to: restore}

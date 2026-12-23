@@ -1,0 +1,53 @@
+{
+  "_about": "Repository glossary for the author's STE checker (ASD-STE100). It adds terms the repository owner approved to the checker's built-in starter glossary. Pass it with --glossary tools/ste_glossary.json. Add a term only when the owner approves it, with the date and the reason. Terms here are technical verbs (TV, rule 1.12) or technical nouns (TN, rule 1.5) for IT and security procedures. This file holds no ASD-STE100 dictionary content.",
+  "terms": [
+    {
+      "term": "run",
+      "type": "TV",
+      "category": "2c system operations",
+      "note": "run a script, command, scan, or tool. Approved by the repository owner on 2026-11-15: START and OPERATE do not sound right for scripts. Use RUN every time for this operation."
+    },
+    {
+      "term": "search",
+      "type": "TV",
+      "category": "2c system operations",
+      "note": "search logs, mailboxes, files, or a directory for a value or an indicator. Approved by the repository owner on 2026-11-28 as it is: it has one meaning in this context, and no approved verb says the same."
+    },
+    {
+      "term": "shut down",
+      "type": "TV",
+      "category": "2c system operations",
+      "note": "stop the operating system in an orderly way through its own shutdown function (for example `shutdown -h now`, Start > Shut down, or a hypervisor's guest shutdown, which asks the guest operating system): services stop and file systems are written and unmounted before the machine turns off. It does not mean power off (cut power, or a hard stop at the hypervisor or BMC, with no orderly stop) or reset or reboot (the machine starts again). Write those as separate, explicit actions. Approved by the repository owner on 2026-11-28 with this meaning only."
+    },
+    {
+      "term": "suspend",
+      "type": "TV",
+      "category": "2c system operations",
+      "note": "suspend a virtual machine to disk: the hypervisor saves the memory and stops the VM, and a resume continues it with the memory intact. Used where memory is evidence. Approved by the repository owner on 2026-11-29."
+    },
+    {
+      "term": "affected",
+      "type": "TN",
+      "category": "19 computer science",
+      "note": "part of technical noun phrases for the items an incident touched: affected hosts, affected accounts, affected segments. Approved by the repository owner on 2026-11-29."
+    },
+    {
+      "term": "disable",
+      "type": "TV",
+      "category": "2c system operations",
+      "note": "turn off an account, a service, a switch port, or a setting so that it stops working but stays configured, so that an enable can return it. It does not mean delete. Approved by the repository owner on 2026-11-29."
+    },
+    {
+      "term": "restore",
+      "type": "TV",
+      "category": "2c system operations",
+      "note": "put data, a system, or a service back from a backup or a known-good copy. Approved by the repository owner on 2026-11-29."
+    },
+    {
+      "term": "spread",
+      "type": "TV",
+      "category": "2c system operations",
+      "note": "how malware such as a worm copies itself from one host to other hosts. Approved by the repository owner on 2026-11-29."
+    }
+  ]
+}

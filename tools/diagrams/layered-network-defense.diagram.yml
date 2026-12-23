@@ -1,0 +1,32 @@
+slug: layered-network-defense
+title: Layered network defense
+subtitle: "Arrows show the direction a connection may start"
+desc: >-
+  Layered network defense: traffic between the internet and the organization passes a perimeter firewall that
+  denies inbound traffic by default and filters outbound traffic, then an IDS/IPS that inspects what the
+  firewall allows. Only the DMZ (public web, mail relay) accepts inbound connections, for published services.
+  The guest and BYOD network and the IoT network have outbound internet access only. The internal zones accept
+  no inbound connections from the internet; inside them, internal firewall rules and VLANs separate the user
+  network (managed devices), the management network (admin interfaces only), and the server network (host
+  firewall, EDR, hardening, patching), and users reach servers on allowed ports only.
+zones:
+  - {id: internal, label: "INTERNAL ZONES · INTERNAL FIREWALL RULES AND VLANS", nodes: [users, servers, mgmt]}
+nodes:
+  - {id: inet, name: Internet, sub: untrusted, kind: external}
+  - {id: fw, name: Perimeter firewall / NGFW, sub: ["default deny inbound,", "filter outbound"], kind: focal}
+  - {id: ips, name: IDS / IPS, sub: inspects traffic the firewall allows}
+  - {id: dmz, name: DMZ, sub: "public web, mail relay"}
+  - {id: guest, name: Guest and BYOD network, sub: internet only}
+  - {id: iot, name: IoT network, sub: "internet only, no internal access"}
+  - {id: users, name: User network, sub: managed devices (MDM)}
+  - {id: mgmt, name: Management network, sub: admin interfaces only}
+  - {id: servers, name: Server network, sub: ["host firewall, EDR,", "hardening, patching"], kind: allowed}
+edges:
+  - {from: inet, to: fw, dir: both}
+  - {from: fw, to: ips, dir: both}
+  - {from: ips, to: dmz, label: ["inbound: published", services only]}
+  - {from: ips, to: guest, dir: back, dashed: true, label: outbound only}
+  - {from: ips, to: iot, dir: back, dashed: true, label: outbound only}
+  - {from: ips, to: users, dir: back, dashed: true, label: [outbound only;, no inbound from the internet]}
+  - {from: users, to: servers, label: allowed ports only}
+  - {from: mgmt, to: servers, label: admin access, dashed: true, status: allowed}

@@ -1,0 +1,37 @@
+slug: ca-decisions
+title: "CA Compromise or Certificate Expiry play decisions"
+subtitle: "Three cases with different first steps · numbers are play steps"
+desc: >-
+  Decision flow for the CA Compromise or Certificate Expiry play. Decide which case applies (Identification 1).
+  For a key compromise: record which key, export the issuance logs, list every certificate the key issued, mark
+  those with no request record, and find how the attacker reached the key (Identification 2 to 6). Disconnect
+  the CA server after capturing memory, revoke the unmatched certificates and the CA certificate at its parent,
+  publish a new CRL and check OCSP, remove the CA from trust stores and any root the attacker installed, and for
+  a code-signing key ask the CA to revoke it from a date before the compromise (Containment 1 to 6 and 8). Then
+  make a new key in an HSM, issue new certificates, close the access path, and keep the root offline
+  (Remediation 1 to 4). For unauthorized issuance by a public CA: report it to that CA and request revocation
+  (Containment 7), and make Certificate Transparency monitoring alert (Recovery 2 and 3). For an expiry: list
+  what expired or expires within 30 days, renew in order of business impact, install with the full chain, and
+  publish a current CRL if an expired CRL caused the failure (Identification 7, expiry 1 to 3); then automate
+  renewal with ACME and keep an inventory with owners (Remediation 6 and 7).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: ["Certificate errors, unknown", "certificates, or CA key access"], kind: terminal}
+  - {id: case, name: ["Which case?"], kind: decision}
+  - {id: kid, name: "Scope the key", sub: ["(Identification 2 to 6)", "unmatched certificates;", "how the key was reached"]}
+  - {id: kc, name: "Revoke and remove trust", sub: ["(Containment 1 to 6, 8)", "server off after memory;", "revoke; fix trust stores"], kind: finding}
+  - {id: kr, name: "New key, new certificates", sub: ["(Remediation 1 to 4) HSM;", "path closed; root offline"]}
+  - {id: pub, name: "Report to the issuing public CA", sub: ["(Containment 7)", "request revocation"], kind: focal}
+  - {id: ct, name: "Make CT monitoring alert", sub: ["(Recovery 2, 3) for", "every name type"]}
+  - {id: exp, name: "Renew by business impact", sub: ["(Identification 7, expiry", "1 to 3) full chain; new", "CRL if an expired one failed"]}
+  - {id: auto, name: "ACME and an inventory with owners", sub: "(Remediation 6, 7)", kind: allowed}
+edges:
+  - {from: start, to: case, label: "(Identification 1)"}
+  - {from: case, from_port: W, to: kid, label: "key compromise"}
+  - {from: case, from_port: S, to: pub, label: ["unauthorized", "issuance"]}
+  - {from: case, from_port: E, to: exp, label: "expiry"}
+  - {from: kid, to: kc}
+  - {from: kc, to: kr}
+  - {from: pub, to: ct}
+  - {from: exp, to: auto}

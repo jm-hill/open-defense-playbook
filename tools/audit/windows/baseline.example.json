@@ -1,0 +1,108 @@
+{
+  "_comment": "Copy to baseline.json and tune. Get-HostAudit.ps1 (PowerShell 7, Windows 10 or 11) reads each live value with a read-only cmdlet and reports drift. Omit a key or a section to skip it. Keys starting with _ are ignored.",
+  "os": {
+    "_comment": "Windows 11 24H2 = 26100, 25H2 = 26200. Use 19045 (Windows 10 22H2) only for a host enrolled in Extended Security Updates.",
+    "MinimumBuild": 26100
+  },
+  "firewall": {
+    "DomainEnabled": true,
+    "PrivateEnabled": true,
+    "PublicEnabled": true,
+    "DefaultInboundBlock": true
+  },
+  "smb": {
+    "EnableSMB1Protocol": false,
+    "SMB1FeatureRemoved": true,
+    "RequireSecuritySignature": true,
+    "ClientRequireSecuritySignature": true,
+    "ClientInsecureGuestLogons": false
+  },
+  "nameResolution": {
+    "LLMNR_Disabled": true,
+    "NetBIOS_Disabled": true
+  },
+  "rdp": {
+    "_comment": "Set Enabled to true on hosts you manage over RDP; NLA_Required applies either way.",
+    "Enabled": false,
+    "NLA_Required": true
+  },
+  "passwordPolicy": {
+    "_comment": "Values above 14 need 'Relax minimum password length limits' enabled first (P.2).",
+    "MinimumPasswordLengthAtLeast": 15,
+    "PasswordHistoryAtLeast": 24,
+    "LockoutThresholdAtMost": 10,
+    "LockoutDurationMinutesAtLeast": 15
+  },
+  "auditPolicy": {
+    "ForceSubcategoryOverride": true,
+    "Subcategories": {
+      "Logon": "Success and Failure",
+      "Account Lockout": "Failure",
+      "Special Logon": "Success",
+      "Credential Validation": "Success and Failure",
+      "User Account Management": "Success and Failure",
+      "Security Group Management": "Success",
+      "Audit Policy Change": "Success",
+      "Process Creation": "Success"
+    }
+  },
+  "logonBanner": {
+    "Required": true
+  },
+  "accounts": {
+    "_comment": "AdministratorsAllowed: names as Get-LocalGroupMember shows them (COMPUTER\\name), or the name alone. On a domain member add \"Domain Admins\": the join puts that group in local Administrators.",
+    "GuestDisabled": true,
+    "BuiltinAdministratorDisabled": true,
+    "AdministratorsAllowed": ["admin"]
+  },
+  "uac": {
+    "_comment": "ConsentPromptBehaviorAdmin: 2 = consent on the secure desktop, 1 = credentials on the secure desktop; the Windows default is 5.",
+    "Enabled": true,
+    "PromptOnSecureDesktop": true,
+    "ConsentPromptBehaviorAdmin": [1, 2]
+  },
+  "credentialProtection": {
+    "_comment": "CredentialGuard needs Windows Enterprise or Education; remove it for Windows Pro. LsaProtection works on every edition.",
+    "LsaProtection": true,
+    "CredentialGuard": true,
+    "WDigestDisabled": true
+  },
+  "secureBoot": {
+    "Enabled": true
+  },
+  "bitlocker": {
+    "OSVolumeProtected": true
+  },
+  "defender": {
+    "AMServiceEnabled": true,
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": true,
+    "BehaviorMonitorEnabled": true,
+    "IsTamperProtected": true,
+    "AMRunningMode": "Normal",
+    "SignatureAgeAtMostDays": 2,
+    "PUAProtection": true,
+    "NetworkProtection": true,
+    "_comment": "AsrRulesBlock: rule GUIDs from Microsoft's attack surface reduction rules reference that must be in Block mode.",
+    "AsrRulesBlock": []
+  },
+  "powershell": {
+    "ScriptBlockLogging": true,
+    "PowerShellV2Removed": true
+  },
+  "eventLog": {
+    "SecurityMaxSizeMBAtLeast": 256
+  },
+  "updates": {
+    "MaxDaysSinceLastInstall": 35,
+    "RebootPending": false
+  },
+  "autorun": {
+    "DisabledAllDrives": true
+  },
+  "services": {
+    "running": ["Sysmon64", "WinDefend", "EventLog", "mpssvc"],
+    "stopped": ["RemoteRegistry", "SSDPSRV"],
+    "disabled": ["RemoteRegistry"]
+  }
+}

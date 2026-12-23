@@ -1,0 +1,25 @@
+slug: policy-lifecycle
+title: Policy lifecycle
+subtitle: "Triggers can start a review at any time"
+desc: >-
+  Policy lifecycle: draft, stakeholder review, approval, communication and acknowledgment, enforcement and
+  monitoring, then periodic review, which either loops back to draft for revision or retires the policy.
+  Triggers such as incident findings, audits, and technology changes feed the review step.
+nodes:
+  - {id: draft, name: 1. Draft, sub: owner writes or revises}
+  - {id: review, name: 2. Stakeholder review, sub: "Legal, HR, IT, business"}
+  - {id: approve, name: 3. Approve, sub: executive sign-off}
+  - {id: comm, name: 4. Communicate, sub: ["training, signed", "acknowledgment"]}
+  - {id: enforce, name: 5. Enforce and monitor, sub: ["technical controls,", "exceptions log"], kind: allowed}
+  - {id: periodic, name: 6. Periodic review, sub: annual or triggered, kind: focal}
+  - {id: retire, name: Retire, sub: ["archive, remove", "from the handbook"], kind: store}
+  - {id: triggers, name: Triggers, sub: ["incident findings, audits,", "technology or law changes"], kind: finding}
+edges:
+  - {from: draft, to: review}
+  - {from: review, to: approve}
+  - {from: approve, to: comm}
+  - {from: comm, to: enforce}
+  - {from: enforce, to: periodic}
+  - {from: periodic, to: draft, feedback: true, label: revise, dashed: true}
+  - {from: periodic, to: retire, label: obsolete, dashed: true}
+  - {from: triggers, to: periodic, dashed: true, status: finding}

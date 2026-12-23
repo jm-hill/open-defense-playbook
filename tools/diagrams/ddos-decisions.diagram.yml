@@ -1,0 +1,43 @@
+slug: ddos-decisions
+title: "DDoS play decisions"
+subtitle: "Move the filtering upstream · numbers are play steps"
+desc: >-
+  Decision flow for the DDoS play. Confirm from outside the network that the service is degraded, and rule out
+  a cause that is not an attack (Identification 1 and 2). Identify the attack type and the target
+  (Identification 3 and 4), and call the ISP's network operations center (Containment 1). For a volumetric or
+  protocol attack, have the ISP filter the traffic upstream or blackhole the target, and use the protection
+  service's under-attack mode if one is in place (Containment 2 and 3). For an application-layer attack, add
+  per-client rate limits, send challenges to suspicious clients, and cache the most expensive pages (Containment
+  4 and 5). If the attacker knows the origin address, move the service to a new address behind the protection
+  service (Containment 7). Watch the SIEM for an intrusion the DDoS may cover (Containment 8). Afterward, put
+  public services behind a protection service, accept origin connections only from its ranges, and close open
+  UDP amplifiers (Remediation 1 to 3).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: "Service degraded, traffic spike", kind: terminal}
+  - {id: real, name: ["An attack, not a failure", "or a traffic surge?"], kind: decision}
+  - {id: other, name: "Not this play", sub: ["(Identification 2) treat as an", "outage or capacity issue"]}
+  - {id: type, name: "Identify the type and target", sub: ["(3, 4) protocol, ports, packet sizes,", "sources; one address, service, or URL"]}
+  - {id: isp, name: "Call the ISP's network operations center", sub: "(Containment 1)", kind: focal}
+  - {id: kind, name: ["Volumetric or protocol,", "or application layer?"], kind: decision}
+  - {id: up, name: "Upstream filter or blackhole", sub: ["(2, 3) and the protection", "service's under-attack mode"]}
+  - {id: app, name: "Rate limits, challenges, caching", sub: ["(4, 5) per client address; cache", "the most expensive pages"]}
+  - {id: origin, name: ["Attacker knows the", "origin address?"], kind: decision}
+  - {id: move, name: "Move behind the protection service", sub: "(7) on a new address"}
+  - {id: siem, name: "Watch for an intrusion it covers", sub: "(8) SIEM on other systems", kind: finding}
+  - {id: rem, name: "Protection service; close UDP amplifiers", sub: ["(Remediation 1 to 3) origin accepts", "only the service's ranges"], kind: allowed}
+edges:
+  - {from: start, to: real, label: "(Identification 1, 2)"}
+  - {from: real, from_port: E, to: other, label: "no"}
+  - {from: real, from_port: S, to: type, label: "yes"}
+  - {from: type, to: isp}
+  - {from: isp, to: kind}
+  - {from: kind, from_port: W, to: up, label: "volumetric or protocol"}
+  - {from: kind, from_port: E, to: app, label: "application layer"}
+  - {from: up, to: origin}
+  - {from: app, to: origin}
+  - {from: origin, from_port: E, to: move, label: "yes"}
+  - {from: origin, from_port: S, to: siem, label: "no"}
+  - {from: move, to: siem}
+  - {from: siem, to: rem}

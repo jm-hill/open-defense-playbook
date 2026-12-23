@@ -1,0 +1,39 @@
+slug: bec-decisions
+title: BEC play decisions
+subtitle: "Money first, then the mailbox · numbers are play steps"
+desc: >-
+  Decision flow for the Business Email Compromise play. Start from an unusual payment or bank detail request
+  and phone the requester at a number from your own records (Identification 3). If money was sent, phone the
+  sending bank's fraud department before anything else, ask for a recall, and file at ic3.gov (Containment 1
+  to 3). Then classify the case from the headers and sign-in logs (Identification 6). For account compromise:
+  revoke sessions and tokens, change the password, remove and re-enroll MFA after confirming the user in person
+  or on video, and record and remove the attacker's inbox rules, forwarding, delegates, and OAuth grants
+  (Containment 4 to 9). For impersonation: find the look-alike domain and block it at the mail gateway
+  (Identification 11, Containment 11). In both cases, stop pending payments to the vendor until it confirms its
+  bank details by phone (Containment 12), and add a call-back and a second approver to every bank detail change
+  (Remediation 5).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: Unusual payment or bank detail request, kind: terminal}
+  - {id: call, name: Phone the requester, sub: ["(Identification 3) at a number from", "your own records, not the email"]}
+  - {id: sent, name: ["Money", "sent?"], kind: decision}
+  - {id: bank, name: Phone the bank's fraud department, sub: ["(Containment 1 to 3) recall the transfer;", "complaint at ic3.gov with the transfer data"], kind: focal}
+  - {id: kind, name: ["Account compromise", "or impersonation?"], kind: decision}
+  - {id: acct, name: Secure the mailbox, sub: ["(4 to 7) revoke sessions, new password,", "MFA re-enrolled after an in-person or video check"]}
+  - {id: rules, name: "Record, then remove attacker changes", sub: ["(8, 9) inbox rules, forwarding,", "delegates, OAuth grants"], kind: finding}
+  - {id: look, name: Block the look-alike domain, sub: ["(Identification 11, Containment 11)", "registration date; mail gateway rule"]}
+  - {id: hold, name: Stop pending payments to the vendor, sub: ["(12) until the vendor gives its bank", "data again by phone"]}
+  - {id: fix, name: Call-back and second approver, sub: ["(Remediation 5) on every", "bank detail change"], kind: allowed}
+edges:
+  - {from: start, to: call}
+  - {from: call, to: sent}
+  - {from: sent, from_port: E, to: bank, label: "yes: before all else"}
+  - {from: sent, from_port: S, to: kind, label: "no"}
+  - {from: bank, to: kind}
+  - {from: kind, from_port: W, to: acct, label: account compromise}
+  - {from: kind, from_port: E, to: look, label: impersonation}
+  - {from: acct, to: rules}
+  - {from: rules, to: hold}
+  - {from: look, to: hold}
+  - {from: hold, to: fix}

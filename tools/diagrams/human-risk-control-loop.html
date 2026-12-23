@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Human risk control loop</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --paper: #F7F9FB; --ink: #16263A; --muted: #4F6478; --soft: #52677D; --accent: #A85F00; --accent-tint: rgba(168,95,0,0.08);
+      --sans: 'IBM Plex Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--sans); padding: 2rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 800px; }
+    .ring { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+    .spoke { fill: none; stroke: var(--soft); stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .station { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+    .station.focal { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 1.4; }
+    .hub { fill: var(--ink); }
+    .node-name { fill: var(--ink); font: 600 16px var(--sans); text-anchor: middle; }
+    .focal-name { fill: var(--accent); }
+    .sublabel { fill: var(--soft); font: 400 11px var(--mono); text-anchor: middle; }
+    .hub-name { fill: var(--paper); font: 600 17px var(--sans); text-anchor: middle; }
+    .hub-sub { fill: var(--paper); opacity: 0.8; font: 400 11px var(--mono); text-anchor: middle; }
+    .arrow-label { fill: var(--soft); font: 500 11px var(--mono); letter-spacing: 0.06em; text-anchor: middle; }
+  </style>
+</head>
+<body>
+  <div class="diagram-container">
+    <svg viewBox="80 -96 800 708" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="human-risk-control-loop-title human-risk-control-loop-desc">
+      <title id="human-risk-control-loop-title">Human risk control loop</title>
+      <desc id="human-risk-control-loop-desc">Five stations run clockwise from a human risk event to reporting and detection, response, lessons learned, and preventive controls, which reduce the next event. Reports and findings update the central policy and training record, and reporting is highlighted as the step people control.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4F6478"/></marker>
+        <marker id="arrow-soft" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#52677D"/></marker>
+      </defs>
+      <rect x="80" y="-96" width="800" height="708" fill="#F7F9FB"/>
+      <text x="108" y="-54" font-family="'IBM Plex Sans', system-ui, sans-serif" fill="#16263A" font-size="22" font-weight="600">Human risk control loop</text>
+      <text x="108" y="-32" font-family="'IBM Plex Mono', ui-monospace, monospace" fill="#52677D" font-size="11">Clockwise: one pass per event · dashed: reports and findings update policy and training</text>
+            <path class="ring" d="M580.000 71.356 A268 268 0 0 1 721.073 202.919" marker-end="url(#arrow)"/>
+      <path class="ring" d="M743.666 272.000 A268 268 0 0 1 675.676 503.126" marker-end="url(#arrow)"/>
+      <path class="ring" d="M571.214 572.000 A268 268 0 0 1 389.915 572.406" marker-end="url(#arrow)"/>
+      <path class="ring" d="M285.146 504.000 A268 268 0 0 1 216.121 273.181" marker-end="url(#arrow)"/>
+      <path class="ring" d="M238.405 204.000 A268 268 0 0 1 382.881 70.216" marker-end="url(#arrow)"/>
+            <path class="spoke" d="M636.0 269.6 L579.7 287.8" marker-end="url(#arrow-soft)"/>
+      <path class="spoke" d="M346.6 504.0 L446.0 366.9" marker-end="url(#arrow-soft)"/>
+            <rect x="584" y="294" width="65" height="18" rx="4" fill="#F7F9FB"/><text x="616" y="307" class="arrow-label">REPORTS</text>
+      <rect x="395" y="450" width="72" height="18" rx="4" fill="#F7F9FB"/><text x="431" y="463" class="arrow-label">FINDINGS</text>
+            <rect class="station" x="384" y="16" width="196" height="68" rx="6"/><text x="482.0" y="46" class="node-name">Risk event</text><text x="482.0" y="66" class="sublabel">phishing, error, fatigue</text>
+      <rect class="station focal" x="636" y="204" width="196" height="68" rx="6"/><text x="734.0" y="234" class="node-name focal-name">Report and detect</text><text x="734.0" y="254" class="sublabel">user report, monitoring</text>
+      <rect class="station" x="540" y="504" width="196" height="68" rx="6"/><text x="638.0" y="534" class="node-name">Respond</text><text x="638.0" y="554" class="sublabel">Section 9 lifecycle</text>
+      <rect class="station" x="224" y="504" width="196" height="68" rx="6"/><text x="322.0" y="534" class="node-name">Lessons learned</text><text x="322.0" y="554" class="sublabel">cause, not blame</text>
+      <rect class="station" x="128" y="204" width="196" height="68" rx="6"/><text x="226.0" y="234" class="node-name">Preventive controls</text><text x="226.0" y="254" class="sublabel">training, MFA, access</text>
+      <rect class="hub" x="386.0" y="278.0" width="188" height="84" rx="8"/>
+      <text x="480" y="316" class="hub-name">Policy and training</text>
+      <text x="480" y="338" class="hub-sub">updated after each pass</text>
+    </svg>
+  </div>
+</body>
+</html>

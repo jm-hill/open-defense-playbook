@@ -1,0 +1,40 @@
+slug: ransomware-containment-decisions
+title: "Ransomware play decisions, part 1: containment"
+subtitle: "Branch points from Identification and Containment · numbers are play steps"
+desc: >-
+  Containment decision flow for the Ransomware play. Start from a ransom note or encrypted files. Isolate the
+  host through the EDR; if that is not possible, disconnect its cable or Wi-Fi, and shut it down only if it
+  cannot be disconnected at all (Containment 1 to 3). If the backups have no encrypted files, disconnect them
+  (Containment 4); if they are damaged or the attacker reached them, also run the Backup or Hypervisor
+  Compromise play. If a domain administrator account is compromised, reset krbtgt twice (Containment 8). If
+  encryption still spreads to new hosts, disconnect the affected segments or the internet connection
+  (Containment 10). Then go to part 2, the data and recovery decisions.
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: Ransom note or encrypted files, kind: terminal}
+  - {id: iso, name: ["EDR can isolate", "the host?"], kind: decision}
+  - {id: cable, name: Disconnect cable or Wi-Fi, sub: ["(2) shut down only if it cannot", "be disconnected at all (3)"]}
+  - {id: bk, name: ["Backups free of", "encrypted files?"], kind: decision}
+  - {id: bkoff, name: Disconnect the backups, sub: "(4) protect the restore source", kind: allowed}
+  - {id: bkplay, name: Backup or Hypervisor play, sub: also runs, kind: finding}
+  - {id: da, name: ["Domain admin", "compromised?"], kind: decision}
+  - {id: krb, name: Reset krbtgt two times, sub: "(8) replication between resets"}
+  - {id: spread, name: ["Still spreading", "to new hosts?"], kind: decision}
+  - {id: cut, name: Disconnect segments or internet, sub: "(10)", kind: finding}
+  - {id: next, name: "Go to part 2: data and recovery", kind: terminal}
+edges:
+  - {from: start, to: iso, label: Containment 1}
+  - {from: iso, from_port: E, to: cable, label: "no"}
+  - {from: iso, from_port: S, to: bk, label: "yes"}
+  - {from: cable, to: bk}
+  - {from: bk, from_port: W, to: bkoff, label: "yes"}
+  - {from: bk, from_port: E, to: bkplay, label: "no"}
+  - {from: bkoff, to: da}
+  - {from: bkplay, to: da}
+  - {from: da, from_port: E, to: krb, label: "yes"}
+  - {from: da, from_port: S, to: spread, label: "no"}
+  - {from: krb, to: spread}
+  - {from: spread, from_port: E, to: cut, label: "yes"}
+  - {from: spread, from_port: S, to: next, label: "no"}
+  - {from: cut, to: next}

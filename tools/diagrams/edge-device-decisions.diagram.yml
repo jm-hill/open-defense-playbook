@@ -1,0 +1,44 @@
+slug: edge-device-decisions
+title: Edge Device play decisions
+subtitle: "Evidence before any change · numbers are play steps; 10.7 covers the Susceptible path"
+desc: >-
+  Decision flow for the Edge Device or VPN Appliance Compromise play. Start from an exploited-in-the-wild
+  advisory or KEV entry for the device, or unexpected files, accounts, or outbound traffic on it. Compare the
+  version with the advisory and KEV (Identification 1 and 2), then copy the device's logs, configuration, and
+  support bundle before any reboot, upgrade, or reset (Identification 3). Run the vendor's integrity check, but
+  do not treat a clean result as proof (Identification 4). If there is no sign of compromise, the device is
+  Susceptible: install the fixed version and make new passwords for users who signed in through it, as 10.7
+  describes. If it is compromised: take the management interface off the internet, stop traffic from the
+  device to destinations it does not need, disable the bind account, and make new local administrator passwords
+  (Containment 1 to 6); if the vendor has no fixed version, disable the VPN service (Containment 4). Then
+  replace the device or erase it and install the vendor image (long-term 1), give new values to its
+  certificates, keys, and bind account, make new passwords and revoke sessions for every user who signed in
+  through it (Remediation 2 to 6), and examine the internal hosts it reached (Remediation 7).
+direction: DOWN
+spacing: {node: 30, layer: 30}
+nodes:
+  - {id: start, name: "Advisory or KEV entry, or odd behavior on the device", kind: terminal}
+  - {id: ver, name: Compare version with advisory and KEV, sub: "(Identification 1, 2)"}
+  - {id: copy, name: "Copy logs, configuration, support bundle", sub: ["(3) before any reboot,", "upgrade, or reset"], kind: focal}
+  - {id: ict, name: Run the vendor integrity check, sub: ["(4) a clean result", "does not prove it clean"]}
+  - {id: comp, name: ["Signs of", "compromise?"], kind: decision}
+  - {id: susc, name: Susceptible, sub: ["install the fixed version; new passwords for", "users who signed in (10.7 edge steps 7, 8)"], kind: allowed}
+  - {id: cont, name: Contain the device, sub: ["(1 to 6) management off the internet, stop its", "outbound traffic, disable the bind account"], kind: finding}
+  - {id: fix, name: ["Fixed version", "available?"], kind: decision}
+  - {id: vpn, name: Disable the VPN service, sub: ["(4) give users an", "alternate path"]}
+  - {id: repl, name: Replace or erase and install vendor image, sub: ["(long-term 1) not the device's", "own reset function"]}
+  - {id: creds, name: "New certificates, keys, bind account", sub: ["(Remediation 2 to 6) new passwords and", "revoked sessions for every user"]}
+  - {id: inside, name: Examine internal hosts it reached, sub: (7) Large-Scale Compromise play}
+edges:
+  - {from: start, to: ver}
+  - {from: ver, to: copy}
+  - {from: copy, to: ict}
+  - {from: ict, to: comp}
+  - {from: comp, from_port: W, to: susc, label: "no"}
+  - {from: comp, from_port: S, to: cont, label: "yes"}
+  - {from: cont, to: fix}
+  - {from: fix, from_port: E, to: vpn, label: "no"}
+  - {from: fix, from_port: S, to: repl, label: "yes"}
+  - {from: vpn, to: repl, label: when it exists}
+  - {from: repl, to: creds}
+  - {from: creds, to: inside}
