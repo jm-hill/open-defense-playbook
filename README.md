@@ -215,7 +215,7 @@ All sections, playbooks, and communication templates are written; 40 of 40 playb
 
 ## Author
 
-J.M. Hill.
+J.M. Hill. GenAI assistants like Claude and ChatGPT have been used to assist in research and creation of this project. All original works remain the property of their respective owners and are used under license as specified below.
 
 ## License
 
