@@ -161,7 +161,7 @@ CIS Control 14 breaks the program into nine Safeguards. Each one maps to content
 SP 800-50 Rev. 1 separates awareness (short, frequent messages that keep a topic in front of everyone) from training (instruction that builds a skill for a role). Pick the method by the goal:
 
 - **"Who do I call?"** is an awareness problem. People need one number and one rule at the moment something looks wrong. Put the SOC or help desk number on the login banner, the desk phone, and the lock screen, and repeat it in every exercise debrief.
-- **Phishing recognition** is a skill. Practice through simulated messages gives each person repetitions and gives the program its two metrics: click rate and report rate. Track the report rate first. Users who report quickly give the SOC the lead on every real campaign.
+- **Phishing simulations** remind people and measure the program. Their two metrics are click rate and report rate. Track the report rate first. Users who report quickly give the SOC the lead on every real campaign.
 - **Role-specific content** goes to the roles attackers target by name. A help desk that resets passwords needs drilled identity-verification steps, not a general video.
 
 Do not discipline people for clicking. Punishment lowers the report rate, and reporting catches the messages that get through filtering.
