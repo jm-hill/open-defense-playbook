@@ -18,8 +18,8 @@ Two DOJ cases show the method:
 Three studies used public blockchain data to follow ransom payments.
 
 - **Paquet-Clouston, Haslhofer, and Dupont** (*Journal of Cybersecurity*, 2019) built a method on GraphSense, an open-source analysis platform, and applied it to 35 ransomware families. From 2013 to mid-2017 the payments they could identify came to at least USD 12,768,536 (22,967.54 bitcoins). That figure is a lower bound. A small number of families received most of the money.
-- **Patsakis and others** (*International Journal of Information Security*, 2024) followed ransom payments to the point where the groups converted them to cash. A significant amount of the transactions was easy to trace with existing tools, and the conversion step often left evidence behind.
-- **Oosthoek, Cable, and Smaragdakis** (*Communications of the ACM*, August 2023) assembled a public data set of ransomware payments and found two separate markets: commodity ransomware and ransomware as a service. They propose ways to trace the payments of the service groups.
+- **Patsakis and others** (*International Journal of Information Security*, 2024) followed 285 Bitcoin addresses of 29 ransomware groups with a public payment data set and two analysis tools, GraphSense and Scorechain. Payments to 27 of the 29 groups reached an exchange, after 2.33 transfers on average. More than a third of the payments moved within half a day, and half moved within two days.
+- **Oosthoek, Cable, and Smaragdakis** (*Communications of the ACM*, August 2023) ran a crowdsourced public tracker that collected 13,497 ransom payments to 87 criminal actors, worth more than $101 million. They found two separate markets, commodity ransomware and ransomware as a service, which differ in how fast and through which services the money is laundered. They propose ways to trace the payments of the service groups.
 
 The studies show how far the public ledger alone can take a trace. The preservation list at the end of this page gives investigators the addresses and transaction IDs to start from.
 

@@ -168,24 +168,25 @@ Do not discipline people for clicking. Punishment lowers the report rate, and re
 
 ### What Field Studies Found About Phishing Training
 
-Four studies measured phishing training inside working organizations. Three of them tested embedded training: the page of instruction that a person sees right after a click on a simulated message.
+Four studies measured phishing training in the field. Two tested embedded training (the page of instruction that a person sees right after a click on a simulated message), one tested training given before the simulations, and one compared embedded training with feedback sent later.
 
 | Study | Setting | Result |
 |---|---|---|
-| Ho and others, IEEE Symposium on Security and Privacy, 2025 | A randomized controlled experiment: ten simulated campaigns in 8 months to more than 19,500 employees of a healthcare organization | Recent completion of annual awareness training had no significant relationship with failure of a simulation. The difference in failure rates between trained and untrained users was very small. Most users spent little time on the training page. |
-| Lain and others, ACM Conference on Computer and Communications Security, 2024 | A quantitative and qualitative study of the employees of one partner company | The benefit came from the simulated message as a periodic reminder of the threat. Employees rarely read the training content. Rewards did not improve behavior. The authors call phishing a problem of attention more than a problem of knowledge. |
-| Rozema and Davis, ACM Web Conference, 2026 | 12,511 employees of a US financial technology firm | Training had no significant effect on click rates or on report rates. The difficulty of the message on the NIST Phish Scale predicted clicks: 7.0% for easy lures and 15.0% for hard lures. In 36% to 55% of campaigns, a report arrived before the first click. |
-| Yin and others, MIS Quarterly, June 2026 | Three randomized field experiments on a commercial simulation platform | Embedded training reaches only the people who click. Feedback sent later to every employee in the campaign was the more promising method. |
+| Ho and others, IEEE Symposium on Security and Privacy, 2025 | A randomized controlled experiment at a healthcare organization: 19,789 employees, ten simulated messages in 8 months, four kinds of embedded training, and a control group with no training | How recently a person completed annual awareness training had no significant relationship with failure of a simulation. Embedded training lowered the average failure rate by 1.7 percentage points. Failure rates by message ran from 1.8% to 30.8%, so the choice of lure moved the result far more than training did. More than half of the training sessions ended within 10 seconds, and people completed 24% of them. In 8 months, 56% of employees clicked at least once. |
+| Lain and others, ACM Conference on Computer and Communications Security, 2024 | 4,554 employees of one company in nine groups, three simulated messages from August to October 2021, and 25 interviews | A warning of consequences with no training worked about as well as training, so the authors attribute the benefit to the reminder and not to the content. Training sent the next morning worked about as well as training shown at the click. A reward did not improve reports or detection. Mandatory training for people who failed twice gave no significant benefit. In the interviews, almost all participants said they did not go through the training content. |
+| Rozema and Davis, ACM Web Conference, 2026 | 12,511 employees of a US financial technology firm: lecture videos, or the videos with interactive exercises, or no training, followed by simulations within three months | Training had no significant effect on click rates or on report rates. The difficulty of the message on the NIST Phish Scale predicted clicks: 7.0% for easy lures, 8.7% for medium lures, and 15.0% for hard lures. For 36% to 55% of the message and group combinations, the first report arrived before the first click. |
+| Yin and others, MIS Quarterly, June 2026 | Three randomized experiments with 433, 315, and 2,469 university students, each one semester long | Embedded training reaches only the people who click, and it was not effective in the first experiment. Feedback sent later to all recipients was effective in all three experiments, in the short term and the long term. |
 
 What the results change in a program:
 
-- **Plan for the click.** Training did not lower click rates in these studies. Put the weight on controls that still work after a click: phishing-resistant MFA (6.3), mail filtering, and a report path that takes one action.
+- **Plan for the click.** Training lowered click rates very little or not at all in the three workplace studies. Put the weight on controls that still work after a click: phishing-resistant MFA (6.3), mail filtering, and a report path that takes one action.
 - **Keep the simulations for two purposes.** Each simulated message is a reminder, and each campaign measures the report rate. Do not make the training page mandatory for people who click.
-- **Record the difficulty of each message.** Rate every simulated message on the NIST Phish Scale and store the rating with the results. A click rate that doubles between an easy lure and a hard lure shows a change in the message, and it does not show a change in the workforce.
-- **Send the debrief to everyone.** After a campaign closes, send all recipients a short note that shows the message and its warning signs.
+- **Record the difficulty of each message.** Rate every simulated message on the NIST Phish Scale and store the rating with the results. A click rate that doubles between an easy lure and a hard lure shows a change in the message, and it does not show a change in the workforce. Do not accept a low click rate as a target: easy lures alone can meet it.
+- **Compare against people who got no training.** Without a control group, a lower click rate after training can come from an easier message.
+- **Send the debrief to everyone.** After a campaign closes, send all recipients a short note that shows the message and its warning signs. The evidence for this step comes from students, so measure it in your own campaigns.
 - **Measure whether a report comes before the first click.** A campaign where the first report arrives before the first click gives the SOC time to remove the message from other mailboxes.
 
-Each of the three embedded-training studies covers one organization. Read them as evidence against a click-rate target for training, and keep the awareness duties that CIS Control 14 and your regulations require.
+Each of the three workplace studies covers one organization. Read them as evidence against a click-rate target for training, and keep the awareness duties that CIS Control 14 and your regulations require.
 
 ## 6.5 Ethical Decisions
 
