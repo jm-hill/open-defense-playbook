@@ -13,6 +13,16 @@ Two DOJ cases show the method:
 - **Colonial Pipeline (June 2021).** After the May 2021 DarkSide ransomware attack, investigators followed multiple transfers of the ransom on the public ledger to one address whose private key the FBI held. A magistrate judge in the Northern District of California approved a seizure warrant, and DOJ recovered 63.7 bitcoins (over $2.3 million). Deputy Attorney General Lisa Monaco said "following the money remains one of the most basic, yet powerful tools we have" and credited the victim for quickly notifying the FBI.
 - **Bitfinex (February 2022).** Two people were arrested for conspiring to launder 119,754 bitcoins stolen from the Bitfinex exchange in 2016. The laundering ran for five years through fictitious identities, darknet market deposits and withdrawals, and conversion to other currencies. Under search warrants, agents accessed online accounts holding the private keys and seized about 94,000 bitcoins, then valued at $3.6 billion and DOJ's largest cryptocurrency seizure.
 
+## What Published Studies Show
+
+Three studies used public blockchain data to follow ransom payments.
+
+- **Paquet-Clouston, Haslhofer, and Dupont** (*Journal of Cybersecurity*, 2019) built a method on GraphSense, an open-source analysis platform, and applied it to 35 ransomware families. From 2013 to mid-2017 the payments they could identify came to at least USD 12,768,536 (22,967.54 bitcoins). That figure is a lower bound. A small number of families received most of the money.
+- **Patsakis and others** (*International Journal of Information Security*, 2024) followed ransom payments to the point where the groups converted them to cash. A significant amount of the transactions was easy to trace with existing tools, and the conversion step often left evidence behind.
+- **Oosthoek, Cable, and Smaragdakis** (*Communications of the ACM*, August 2023) assembled a public data set of ransomware payments and found two separate markets: commodity ransomware and ransomware as a service. They propose ways to trace the payments of the service groups.
+
+The studies show how far the public ledger alone can take a trace. The preservation list at the end of this page gives investigators the addresses and transaction IDs to start from.
+
 ## Legal Framework
 
 DOJ's *Cryptocurrency Enforcement Framework* (Attorney General's Cyber-Digital Task Force, October 2020) sorts illicit use into three categories:

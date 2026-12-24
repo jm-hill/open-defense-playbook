@@ -27,6 +27,17 @@ The same report makes these recommendations for agencies and their leadership (p
 
 The report describes NCMEC's Safeguard program as a model: monthly individual and group sessions with consultants for a new analyst's first six months, then individual sessions twice a year and quarterly psychoeducational training for all staff (p. 7).
 
+## What Peer-Reviewed Studies Add
+
+The DOJ report describes the exposure. Published studies add measurements of who is affected and what protects them.
+
+- **Organizational support carries more weight than the amount of exposure.** Conway and others (*Depression and Anxiety*, 2024) surveyed 661 UK police officers and staff who investigate child sexual abuse material. Rates of depression and anxiety were substantially elevated, and rates of post-traumatic stress disorder were not. Staff who felt successful and supported had better outcomes. Moral injury, and most of all a feeling of betrayal by the institution, predicted worse outcomes. Exposure to the material and contact with victims also predicted worse outcomes, and those effects were much smaller.
+- **Coping style matters.** In the same study, self-blame, rumination, catastrophizing, and withdrawal predicted worse outcomes. Positive refocusing, distraction, and social support predicted better ones.
+- **Digital evidence handlers are affected too.** Burruss, Holt, and Wall-Parker (*American Journal of Criminal Justice*, 2018) studied digital forensic examiners from agencies across the United States. Exposure to content that involves crimes against children increased the likelihood of vicarious trauma and of coping behaviors, both directly and indirectly.
+- **A current map of the research.** Lundmark and others (*Trauma, Violence & Abuse*, October 2026) published a scoping review of the empirical studies on the wellbeing of police personnel who investigate online child sexual abuse. Start there for the full list of studies.
+
+For a manager, the first finding sets the order of work. Limits on exposure are one control. In that study, whether staff felt successful and supported, and whether they felt the institution had kept faith with them, had the larger effect.
+
 ## Programs
 
 **SHIFT (Supporting Heroes in Mental Health Foundational Training).** Run by the Innocent Justice Foundation through OJJDP's ICAC national training program, for law enforcement, prosecutors, probation officers, mental health professionals who work with exposed staff, and their families. It provides:

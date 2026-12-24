@@ -16,6 +16,16 @@ Ransomware groups run as services: developers build and host the platform, and a
 
 The pattern in both: decryption keys reach victims who reported, because the agencies know who they are.
 
+## What Research Says About Payment
+
+Three studies examined why victims pay. Two of them name the same factor: whether the victim has a backup that restores.
+
+- **Meurs, Cartwright, Cartwright, and others** (ACM Conference on Computer and Communications Security, 2026) analyzed ransomware negotiations. Payment depended most on the victim's condition at the start of the incident. Fully recoverable backups sharply reduced both contact with the attacker and payment. Longer negotiations were associated with more discounts and with lower payment rates. The authors found no evidence that cyber insurance directly increases payment. Their main recommendation is attention to the organizational processes around backups.
+- **Matthijsse and others** (*European Journal of Criminology*, 2025) gave a ransomware scenario to 445 owners and managers of Dutch small and medium-sized businesses. The stated likelihood of payment was low. Whether the business could afford the demand had no relation to it. Two conditions raised it significantly: no backup, and advice to pay from a cybersecurity company.
+- **Voce and Morgan** (*Trends & Issues in Crime and Criminal Justice*, July 2026) interviewed 33 ransomware victims. Victims rarely tried to negotiate, and the large majority refused to pay because they did not trust the offenders. Victims commonly found a practical way to restore their data, often with advice from a trusted source.
+
+In the second study, an adviser's recommendation was one of the two conditions that moved the payment decision, which is a reason to choose outside advisers before an incident. The backup controls are in [Section 17](../program/17-business-continuity-and-disaster-recovery.md), and the payment decision steps are in the [Ransomware](../incident-response/playbooks/ransomware-extortion/ransomware.md) play.
+
 ## What Investigators Need from the Victim
 
 Most of this is already in the [Ransomware](../incident-response/playbooks/ransomware-extortion/ransomware.md) play and [Appendix M](../appendices/m-evidence-handling.md). From the investigator's side, the items that move a case are:

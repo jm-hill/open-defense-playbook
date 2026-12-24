@@ -467,6 +467,22 @@
   *Organizational behavior and workforce engagement research.*  
   Demonstrates the relationship between engagement, meaning, accountability, and organizational performance—relevant to governance, insider risk, and security culture.
 
+- **Ho, G., Mirian, A., Luo, E., et al.**  
+  "Understanding the Efficacy of Phishing Training in Practice," *2025 IEEE Symposium on Security and Privacy (SP)*, May 2025, pp. 37–54.  
+  An 8-month randomized controlled experiment with ten simulated campaigns sent to more than 19,500 employees of a healthcare organization: no significant relationship between recent annual awareness training and simulation failure, and a very small difference in failure rates between users with and without embedded training. Used in 6.4.
+
+- **Lain, D., Jost, T., Matetic, S., et al.**  
+  "Content, Nudges and Incentives: A Study on the Effectiveness and Perception of Embedded Phishing Training," *Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS '24)*, December 2024, pp. 4182–4196.  
+  The benefit of embedded training comes from the reminder and not from its content, which employees rarely read; delayed training works as well as immediate training; rewards do not improve behavior. Used in 6.4.
+
+- **Rozema, A. T., & Davis, J. C.**  
+  "Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale," *Proceedings of the ACM Web Conference 2026*, April 2026, pp. 3147–3158.  
+  Reproduction with 12,511 employees of a US financial technology firm: no significant effect of training on click rates (p=0.450) or report rates (p=0.417); click rates of 7.0% for easy lures and 15.0% for hard lures; reports before clicks in 36% to 55% of campaigns. Used in 6.4.
+
+- **Yin, D., Mullarkey, M., de Vreede, G.-J., et al.**  
+  "Learning by Phishing via Post-Simulation Feedback: From Embedded to Non-Embedded Training," *MIS Quarterly* 50(2), June 2026, pp. 767–783.  
+  Three randomized field experiments; embedded training has limited reach, and delayed feedback sent to all employees is the more promising intervention. Used in 6.4.
+
 ## Application Security
 
 - **NIST.**  
@@ -652,6 +668,10 @@
 - **Cloudflare.**  
   *Cache documentation: Default cache behavior; Cache responses; Origin cache control; Cache Rules order and priority; Purge cache.* <https://developers.cloudflare.com/cache/>  
   The file extensions that Cloudflare stores by default, the effect of `private`, `no-store`, and `no-cache`, the edge time setting that ignores the origin's header, and the rule that the last matching cache rule wins. Source for "Private files in a CDN cache" in K.3.
+
+- **Greshake, K., Abdelnabi, S., Mishra, S., et al.**  
+  "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection," *Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec '23)*, November 2023, pp. 79–90.  
+  Indirect prompt injection through data that an application retrieves at inference time, a taxonomy of impacts, and demonstrations against Bing Chat and code-completion engines. Used in H.4.2.
 
 ## Digital Evidence & Forensics
 
@@ -969,6 +989,42 @@
 - **US Department of Homeland Security, Science and Technology Directorate.**  
   *The Menlo Report: Ethical Principles Guiding Information and Communication Technology Research,* August 2012.  
   The four principles: respect for persons, beneficence, justice, and respect for law and public interest. Used in the OSINT section on data from unauthorized access.
+
+- **Conway, P., Redmond, T., Lundrigan, S., et al.**  
+  "Protecting the Protectors: Moral Injury, Coping Styles, and Mental Health of UK Police Officers and Staff Investigating Child Sexual Abuse Material," *Depression and Anxiety*, vol. 2024, November 23, 2024.  
+  Survey of 661 investigators: elevated depression and anxiety, no elevated PTSD; success and support protect; moral injury and institutional betrayal predict worse outcomes; exposure effects much smaller. Used in Investigator Wellness.
+
+- **Burruss, G. W., Holt, T. J., & Wall-Parker, A.**  
+  "The Hazards of Investigating Internet Crimes Against Children: Digital Evidence Handlers' Experiences with Vicarious Trauma and Coping Behaviors," *American Journal of Criminal Justice* 43(3), September 2018, pp. 433–447.  
+  Vicarious trauma and coping among US digital forensic examiners. Used in Investigator Wellness.
+
+- **Lundmark, R., Lindholm, A., Lindberg, O., et al.**  
+  "Wellbeing Among Police Personnel Investigating Online Child Sexual Abuse: A Scoping Review," *Trauma, Violence & Abuse* 27(4), October 2026, pp. 1734–1747.  
+  Scoping review of the empirical studies. Used in Investigator Wellness.
+
+- **Paquet-Clouston, M., Haslhofer, B., & Dupont, B.**  
+  "Ransomware payments in the Bitcoin ecosystem," *Journal of Cybersecurity* 5(1), 2019.  
+  A method on the GraphSense platform applied to 35 ransomware families; a lower bound of USD 12,768,536 (22,967.54 BTC) in payments from 2013 to mid-2017; a market concentrated in a few families. Used in Cryptocurrency Tracing.
+
+- **Patsakis, C., Politou, E., Alepis, E., et al.**  
+  "Cashing out crypto: state of practice in ransom payments," *International Journal of Information Security* 23(2), 2024, pp. 699–712.  
+  How ransomware groups convert payments to cash, and how much of the trail existing tools can follow. Used in Cryptocurrency Tracing.
+
+- **Oosthoek, K., Cable, J., & Smaragdakis, G.**  
+  "A Tale of Two Markets: Investigating the Ransomware Payments Economy," *Communications of the ACM* 66(8), August 2023, pp. 74–83.  
+  A public data set of ransomware payments; commodity ransomware and ransomware as a service as two markets. Used in Cryptocurrency Tracing.
+
+- **Meurs, T., Cartwright, E., Cartwright, A., et al.**  
+  "You Can't Talk Your Way Out of Cyber Extortion: An Empirical Study of Ransomware Negotiations," *Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS '26)*, November 2026, pp. 3699–3713.  
+  Payment outcomes follow the victim's early conditions, above all recoverable backups; no evidence that cyber insurance directly increases payment. Used in Ransomware Investigations.
+
+- **Matthijsse, S. R., Moneva, A., van 't Hoff-de Goede, M. S., et al.**  
+  "Examining ransomware payment decision-making among small- and medium-sized enterprises," *European Journal of Criminology* 22(4), July 2025, pp. 625–645.  
+  Vignette experiment with 445 Dutch owners and managers; no backup and advice to pay from a cybersecurity company raise the likelihood of payment; affordability does not. Used in Ransomware Investigations.
+
+- **Voce, I., & Morgan, A.**  
+  "Victim decision-making during ransomware attacks," *Trends & Issues in Crime and Criminal Justice*, no. 731, July 2026, pp. 1–14.  
+  Interviews with 33 victims; rare negotiation; most refused to pay because they distrusted the offenders. Used in Ransomware Investigations.
 
 ## Privacy Law (Appendix O)
 

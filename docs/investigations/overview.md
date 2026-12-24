@@ -17,14 +17,14 @@ The legal position of a private responder and a government investigator is diffe
 | [Reporting & Testimony](reporting-and-testimony.md) | Examination report contents, expert testimony under FRE 702, self-authentication |
 | [Open-Source Investigation](osint.md) | The Berkeley Protocol's principles, process, and templates; grading sources and findings with Appendix E; Tor's limits for the investigator's network identity; data from unauthorized access (breach dumps, the Internet Census 2012) |
 | [Child Exploitation Investigations](child-exploitation.md) | Reporting pipeline, case law, task forces, victim identification (law and process only) |
-| [Cryptocurrency Tracing](cryptocurrency-tracing.md) | Following funds on public ledgers, DOJ's enforcement framework and 2025 priorities, what to preserve |
-| [Ransomware Investigations](ransomware-investigations.md) | IC3 figures, the Hive and LockBit takedowns, what investigators need from victims, reporting |
+| [Cryptocurrency Tracing](cryptocurrency-tracing.md) | Following funds on public ledgers, DOJ's enforcement framework and 2025 priorities, published tracing studies, what to preserve |
+| [Ransomware Investigations](ransomware-investigations.md) | IC3 figures, the Hive and LockBit takedowns, research on payment decisions, what investigators need from victims, reporting |
 | [Mobile Device Acquisition](mobile-acquisition.md) | BFU and AFU states, iOS and Android encryption, SWGDE handling rules, acquisition types |
 | [International Cooperation](international-cooperation.md) | MLATs, the Budapest Convention and Second Protocol, CLOUD Act agreements, the UN convention, Europol EC3 |
-| [Investigator Wellness](investigator-wellness.md) | Secondary traumatic stress and exposure controls |
+| [Investigator Wellness](investigator-wellness.md) | Secondary traumatic stress, exposure controls, and peer-reviewed findings on what protects staff |
 | [Forensics Glossary](glossary.md) | Process, acquisition, file system, and evidence terms, each with its source |
 
 ## Source Standard
 
-Statements in this section come from government agencies, courts, statutes, standards bodies, and university programs. Community wikis and personal playbooks are used for layout ideas only, never as the source of a fact. Figures that change every year carry the date of the source.
+Statements in this section come from government agencies, courts, statutes, standards bodies, and university programs, and from peer-reviewed studies, which are named with their journal or conference and year. Community wikis and personal playbooks are used for layout ideas only, never as the source of a fact. Figures that change every year carry the date of the source.
 

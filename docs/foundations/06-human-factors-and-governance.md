@@ -166,6 +166,27 @@ SP 800-50 Rev. 1 separates awareness (short, frequent messages that keep a topic
 
 Do not discipline people for clicking. Punishment lowers the report rate, and reporting catches the messages that get through filtering.
 
+### What Field Studies Found About Phishing Training
+
+Four studies measured phishing training inside working organizations. Three of them tested embedded training: the page of instruction that a person sees right after a click on a simulated message.
+
+| Study | Setting | Result |
+|---|---|---|
+| Ho and others, IEEE Symposium on Security and Privacy, 2025 | A randomized controlled experiment: ten simulated campaigns in 8 months to more than 19,500 employees of a healthcare organization | Recent completion of annual awareness training had no significant relationship with failure of a simulation. The difference in failure rates between trained and untrained users was very small. Most users spent little time on the training page. |
+| Lain and others, ACM Conference on Computer and Communications Security, 2024 | A quantitative and qualitative study of the employees of one partner company | The benefit came from the simulated message as a periodic reminder of the threat. Employees rarely read the training content. Rewards did not improve behavior. The authors call phishing a problem of attention more than a problem of knowledge. |
+| Rozema and Davis, ACM Web Conference, 2026 | 12,511 employees of a US financial technology firm | Training had no significant effect on click rates or on report rates. The difficulty of the message on the NIST Phish Scale predicted clicks: 7.0% for easy lures and 15.0% for hard lures. In 36% to 55% of campaigns, a report arrived before the first click. |
+| Yin and others, MIS Quarterly, June 2026 | Three randomized field experiments on a commercial simulation platform | Embedded training reaches only the people who click. Feedback sent later to every employee in the campaign was the more promising method. |
+
+What the results change in a program:
+
+- **Plan for the click.** Training did not lower click rates in these studies. Put the weight on controls that still work after a click: phishing-resistant MFA (6.3), mail filtering, and a report path that takes one action.
+- **Keep the simulations for two purposes.** Each simulated message is a reminder, and each campaign measures the report rate. Do not make the training page mandatory for people who click.
+- **Record the difficulty of each message.** Rate every simulated message on the NIST Phish Scale and store the rating with the results. A click rate that doubles between an easy lure and a hard lure shows a change in the message, and it does not show a change in the workforce.
+- **Send the debrief to everyone.** After a campaign closes, send all recipients a short note that shows the message and its warning signs.
+- **Measure whether a report comes before the first click.** A campaign where the first report arrives before the first click gives the SOC time to remove the message from other mailboxes.
+
+Each of the three embedded-training studies covers one organization. Read them as evidence against a click-rate target for training, and keep the awareness duties that CIS Control 14 and your regulations require.
+
 ## 6.5 Ethical Decisions
 
 Security staff see data and incidents that other people would prefer stayed quiet. The ISC2 Code of Ethics, a condition of every ISC2 certification, has four canons:

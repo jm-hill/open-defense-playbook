@@ -65,6 +65,8 @@ These indicators alone are not proof but may warrant additional scrutiny.
 
 - Poisoned training data influencing model outputs
 
+**Indirect prompt injection.** The attacker does not need access to the chat. Greshake, Abdelnabi, Mishra, and others (ACM Workshop on Artificial Intelligence and Security, 2023) showed that an attacker can put instructions into data that an application is likely to retrieve later, for example a web page or a document. When the model reads that data, it can treat the instructions as commands. The paper demonstrated the attack against Bing Chat and against code-completion engines. The authors compare the effect to arbitrary code execution, because the injected text can change what the application does and decide whether and how it calls other APIs. The impacts in their taxonomy include data theft, worming (an injection that spreads itself), and contamination of the information ecosystem. The paper reported that no effective mitigation existed when it was written. Treat every document, page, and tool result that an agent reads as untrusted input, and set the agent's permissions for the case where an injection succeeds (H.6). The [GenAI Tool Incident play](../incident-response/playbooks/web-data-integrity/genai-tool-incident.md) has the response steps.
+
 ### H.4.3 Data Leakage and Insecure Model Usage
 
 - Submission of sensitive data to external LLM services
